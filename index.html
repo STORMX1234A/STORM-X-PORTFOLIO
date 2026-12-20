@@ -3,236 +3,382 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050a07">
+<meta name="description" content="STORM X — a self-taught developer from Uganda. WhatsApp bots, AI tools, and web platforms.">
 <title>STORM X — Self-Taught Developer from Uganda | DARK NOVA AI</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#060b08;--card:rgba(12,22,17,0.92);--border:rgba(46,166,110,0.18);--green:#2ea66e;--green2:#34c07e;--muted:#7fa896;--text:#e2f3e8;--accent:#34c07e}
-body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;min-height:100vh}
-body.theme-pink{--bg:#14060f;--card:rgba(40,10,28,0.92);--border:rgba(255,70,120,0.22);--green:#ff2e7a;--green2:#ff6aa5;--muted:#d9a0b8;--text:#ffe8f0;--accent:#ff4d8d}
-body.theme-yellowpurple{--bg:#12081a;--card:rgba(30,16,45,0.92);--border:rgba(255,210,40,0.25);--green:#ffd828;--green2:#a86bff;--muted:#c9b8e0;--text:#fff8e0;--accent:#ffd828}
-body.theme-orangeblack{--bg:#0f0800;--card:rgba(28,14,2,0.92);--border:rgba(255,120,0,0.25);--green:#ff7800;--green2:#ffb347;--muted:#d8b896;--text:#fff0dd;--accent:#ff7800}
-.mono{font-family:'JetBrains Mono',monospace}
-body::before{content:'';position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 20% 20%, rgba(46,166,110,0.14) 0%, transparent 50%),radial-gradient(ellipse at 80% 80%, rgba(20,120,70,0.12) 0%, transparent 50%),#060b08;pointer-events:none}
-body.theme-pink::before{background:radial-gradient(ellipse at 20% 20%, rgba(255,46,122,0.18) 0%, transparent 50%),#14060f}
-body.theme-yellowpurple::before{background:radial-gradient(ellipse at 20% 20%, rgba(255,210,40,0.16) 0%, transparent 50%),radial-gradient(ellipse at 80% 80%, rgba(168,107,255,0.18) 0%, transparent 50%),#12081a}
-body.theme-orangeblack::before{background:radial-gradient(ellipse at 20% 20%, rgba(255,120,0,0.16) 0%, transparent 50%),#0f0800}
-body.appear-glow .card,body.appear-glow .stat{box-shadow:0 0 28px rgba(46,166,110,0.22)}
-body.appear-glow h1,body.appear-glow .section-title{text-shadow:0 0 22px var(--accent)}
-body.appear-clean .card,body.appear-clean .stat{box-shadow:none;border-radius:10px}
-body.appear-clean h1,body.appear-clean .section-title{text-shadow:none;letter-spacing:0}
-body.appear-neon h1{text-shadow:0 0 30px var(--accent),0 0 60px var(--accent)}
-body.appear-neon .card{border-width:2px}
-/* STARS - 55 GLOWING DOTS - MEDIUM SIZE */
-#starsMove{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.mstar{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--accent),0 0 18px 4px var(--accent);animation:starFloat linear infinite}
-@keyframes starFloat{0%{transform:translateY(0) translateX(0);opacity:0.3}20%{opacity:1}50%{transform:translateY(-40px) translateX(18px)}100%{transform:translateY(20px) translateX(-12px);opacity:0.4}}
-.lightning{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0}
-.lightning.active{animation:flash 0.8s ease-out}
-@keyframes flash{0%{opacity:0}10%{opacity:0.18}20%{opacity:0}25%{opacity:0.28}30%{opacity:0}100%{opacity:0}}
-.lightning svg{position:absolute;width:100%;height:100%}
-.lightning path{stroke:var(--accent);stroke-width:1.5;fill:none;filter:drop-shadow(0 0 8px var(--accent));opacity:0.85}
-#pageBlur{filter:blur(10px);pointer-events:none;user-select:none;transition:filter 0.5s}
-#pageBlur.clear{filter:blur(0);pointer-events:auto;user-select:auto}
-#barrier{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,0.35)}
-#barrier.hide{display:none}
-.barrier-box{background:rgba(10,22,15,0.96);border:1px solid var(--border);border-radius:20px;padding:22px 18px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
-.barrier-box h2{font-size:17px;line-height:1.4;margin:8px 0 14px}
-.barrier-btns{display:flex;gap:10px;margin-top:4px}
-.barrier-btns button{flex:1;padding:13px;border-radius:22px;font-weight:700;font-size:14px;cursor:pointer;border:none}
-.btn-ok{background:linear-gradient(135deg,#3dbb7e,#1a8a55);color:#06120a}
-.btn-back{background:rgba(255,255,255,0.08);border:1px solid var(--border)!important;color:var(--text)}
-.header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:rgba(6,11,8,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);gap:6px}
-.logo{display:flex;align-items:center;gap:6px}
-.logo-icon{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#0f2a1c,#2ea66e);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:11px}
-.logo-text{font-weight:700;font-size:14px;line-height:1.05}
-.header-right{display:flex;align-items:center;gap:5px}
-.music-btn{background:rgba(46,166,110,0.12);border:1px solid var(--border);color:#c8e8d8;padding:6px 8px;border-radius:16px;font-size:10px;cursor:pointer;font-family:'JetBrains Mono',monospace;line-height:1.2;max-width:78px}
-.planet-wrap{position:relative}
-.planet-btn{width:30px;height:30px;border-radius:50%;background:rgba(46,166,110,0.12);border:1px solid var(--border);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.planet-menu{display:none;position:absolute;right:0;top:36px;background:#0d1f15;border:1px solid var(--border);border-radius:16px;overflow:hidden;min-width:190px;max-height:70vh;overflow-y:auto;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,0.45)}
-.planet-menu.open{display:block}
-.planet-menu button{display:block;width:100%;text-align:left;padding:10px 14px;background:none;border:none;color:var(--text);font-size:13px;cursor:pointer}
-.planet-menu button:hover{background:rgba(46,166,110,0.12)}
-.planet-menu .sep{height:1px;background:var(--border);margin:4px 0}
-.planet-menu .label{padding:9px 14px 2px;font-size:10px;letter-spacing:0.16em;color:var(--muted);font-family:'JetBrains Mono',monospace}
-.time-pill{display:flex;align-items:center;gap:4px;background:rgba(46,166,110,0.08);border:1px solid var(--border);padding:6px 8px;border-radius:16px;font-size:10px;color:var(--muted);white-space:nowrap}
-.wrap{max-width:740px;margin:0 auto;padding:22px 16px 0;position:relative;z-index:1}
-.hero h1{font-size:clamp(32px,8vw,52px);line-height:0.92;letter-spacing:-0.03em;font-weight:700;margin-bottom:18px;animation:slideLeft 0.9s ease}
-@keyframes slideLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
-.hero h1 .green{color:var(--green2);font-weight:400}
-.hero p{color:var(--muted);line-height:1.7;font-size:15.5px;max-width:560px}
-.hero b{color:var(--text)}
-.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.pill{display:flex;align-items:center;gap:8px;background:rgba(12,26,19,0.85);border:1px solid var(--border);padding:9px 14px;border-radius:24px;font-size:13px;color:#a8c9b8}
-.pill .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 10px #22c55e}50%{box-shadow:0 0 20px #22c55e}}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.stat{border-radius:18px;padding:16px;background:linear-gradient(180deg,rgba(46,166,110,0.07),rgba(12,22,17,0.92));border:1px solid var(--border);animation:floatCard 4s ease-in-out infinite}
-.stat:nth-child(2){animation-delay:-1s}.stat:nth-child(3){animation-delay:-2s}
-@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.stat-label{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.12em;color:#6b8a7a;text-transform:uppercase;margin-bottom:10px}
-.stat-value{font-size:24px;font-weight:700;color:#fff}
-.stat-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
-.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(46,166,110,0.18),transparent);margin:28px 0}
-.chapter-dim{height:70px;border-radius:18px;margin:24px 0 6px;background:linear-gradient(90deg, rgba(20,90,55,0.1), rgba(46,166,110,0.55), rgba(20,90,55,0.1));background-size:200% 100%;border:1px solid rgba(46,166,110,0.18);display:flex;align-items:center;justify-content:center;animation:sweep 2.8s linear infinite}
-@keyframes sweep{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.chapter-dim span{font-family:'JetBrains Mono',monospace;letter-spacing:0.28em;font-size:11px;color:#8fe8b8}
-.right-now{border-radius:20px;padding:18px;background:linear-gradient(135deg,rgba(12,32,21,0.85),rgba(12,22,17,0.92));border:1px solid rgba(46,166,110,0.22);position:relative}
-.right-now::before{content:'';position:absolute;left:0;top:20px;bottom:20px;width:3px;background:var(--green);box-shadow:0 0 12px var(--green)}
-.rn-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-left:12px}
-.rn-dot{width:10px;height:10px;background:#22c55e;border-radius:50%;box-shadow:0 0 0 4px rgba(34,197,94,0.2),0 0 16px #22c55e;animation:pulse 2s infinite}
-.rn-title{font-weight:700;font-size:15px}
-.rn-text{color:var(--muted);font-size:14px;line-height:1.7;padding-left:12px}
-.section-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;color:var(--green);text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:10px}
-.section-label::before{content:'';width:28px;height:2px;background:var(--green)}
-.section-title{font-size:28px;font-weight:700;margin-bottom:12px;color:#d0e8d6}
-.section-desc{color:var(--muted);font-size:14.5px;line-height:1.7;margin-bottom:20px;max-width:600px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;transition:0.3s}
-.card:hover{border-color:rgba(46,166,110,0.35);transform:translateY(-2px)}
-.card-icon{width:46px;height:46px;border-radius:12px;background:rgba(46,166,110,0.1);border:1px solid rgba(46,166,110,0.14);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px}
-.card-title{font-weight:600;font-size:14.5px;color:#e8f5e9}
-.card-sub{font-size:11px;color:#6b8a7a;font-family:'JetBrains Mono',monospace;margin-top:3px}
-.project-desc{font-size:13px;color:var(--muted);margin:10px 0 12px;line-height:1.6}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag{font-size:10.5px;padding:4px 9px;border-radius:8px;background:rgba(46,166,110,0.09);border:1px solid rgba(46,166,110,0.14);color:#7da394;font-family:'JetBrains Mono',monospace}
-.big-card{grid-column:span 2}
-@media(max-width:600px){.grid2{grid-template-columns:1fr}.big-card{grid-column:span 1}}
-.link-card a{color:var(--green);text-decoration:none;font-weight:600;font-size:13px;display:inline-flex;gap:6px;margin-top:12px}
-.btn{border-radius:26px;padding:14px 26px;font-weight:600;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;justify-content:center}
-.btn-primary{background:linear-gradient(135deg,#3dbb7e,#1a8a55);color:#06120a}
-body.theme-pink .btn-primary{background:linear-gradient(135deg,#ff2e7a,#ff6aa5);color:#fff}
-body.theme-yellowpurple .btn-primary{background:linear-gradient(135deg,#ffd828,#a86bff);color:#1a0f00}
-body.theme-orangeblack .btn-primary{background:linear-gradient(135deg,#ff7800,#ffb347);color:#1a0a00}
-.btn-secondary{background:rgba(255,255,255,0.05);border:1px solid rgba(46,166,110,0.18);color:#c8ddd0}
-.cta{text-align:center;padding:48px 16px 24px}
-.cta h2{font-size:clamp(26px,6vw,38px);color:#a8d9b8;margin-bottom:14px;font-weight:700}
-.cta p{color:var(--muted);max-width:460px;margin:0 auto 28px;line-height:1.7;font-size:14.5px}
-.cta-btns{display:flex;flex-direction:column;gap:12px;align-items:center;max-width:360px;margin:0 auto}
-.footer{border-top:1px solid rgba(46,166,110,0.1);padding:22px 16px;text-align:center;color:#5a7a6a;font-size:11.5px;font-family:'JetBrains Mono',monospace;margin-top:48px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
-.reveal{opacity:0;transform:translateY(28px) scale(0.98);transition:opacity 0.7s ease, transform 0.7s ease}
-.reveal.visible{opacity:1;transform:translateY(0) scale(1)}
-.typewrite{white-space:pre-wrap;min-height:1.2em}
-.typewrite::after{content:'|';color:var(--green);animation:blink 0.8s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-.typewrite.done::after{content:''}
-#ytWrap{position:fixed;width:1px;height:1px;left:-10px;top:-10px;opacity:0;pointer-events:none;overflow:hidden}
-#ytWrap iframe{width:1px;height:1px}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<!-- SECURITY BARRIER -->
 <div id="barrier">
-<div class="barrier-box">
-<div style="font-size:32px">⚠️</div>
-<h2>THIS PAGE WONT CONTAIN ALL PERSONAL INFORMATION FROM THE OWNER</h2>
-<div class="barrier-btns">
-<button class="btn-back" onclick="enterSite()">← BACK</button>
-<button class="btn-ok" onclick="enterSite()">OK — ENTER ▶</button>
-</div>
-</div>
+  <div class="barrier-box" role="dialog" aria-modal="true" aria-labelledby="barrierTitle">
+    <div class="shield" aria-hidden="true">⚠️</div>
+    <h2 id="barrierTitle">THIS PAGE WONT CONTAIN ALL PERSONAL INFORMATION FROM THE OWNER</h2>
+    <div class="barrier-btns">
+      <button class="btn-back" id="btnBack" type="button">← BACK</button>
+      <button class="btn-ok" id="btnOk" type="button">OK — ENTER ▶</button>
+    </div>
+  </div>
 </div>
 
-<audio id="heroAudio" preload="auto" playsinline><source src="hero.mp3" type="audio/mpeg"></audio>
+<!-- HERO MUSIC -->
+<audio id="heroAudio" preload="none">
+  <source src="hero.mp3" type="audio/mpeg">
+</audio>
 <div id="ytWrap"></div>
 
+<!-- SCROLL PROGRESS -->
+<div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+
 <div id="pageBlur">
-<div id="starsMove"></div>
-<div class="lightning" id="lightning"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M20 0 L22 15 L18 15 L24 35 L20 35 L28 60 L25 60 L30 100" /><path d="M80 0 L78 20 L82 20 L75 45 L79 45 L70 70 L74 70 L68 100" opacity="0.6"/></svg></div>
+  <div id="starsMove" aria-hidden="true"></div>
+  <div class="lightning" id="lightning" aria-hidden="true">
+    <svg viewBox="0 0 100 100" fill="none"><path d="M62 2 L26 54 L46 54 L34 98 L76 42 L54 42 Z" fill="rgba(200,255,230,0.35)"/></svg>
+  </div>
 
-<div class="header">
-<div class="logo"><div class="logo-icon">SX</div><div class="logo-text">STORM<br>X</div></div>
-<div class="header-right">
-<button class="music-btn" id="musicBtn" onclick="toggleMusic(event)">▶ RESUME<br>MUSIC</button>
-<div class="planet-wrap">
-<button class="planet-btn" id="planetBtn" onclick="togglePlanetMenu(event)">🌍</button>
-<div class="planet-menu" id="planetMenu">
-<div class="label">LANGUAGE</div>
-<button onclick="setLang('en')">🇬🇧 ENGLISH</button>
-<button onclick="setLang('fr')">🇫🇷 FRENCH</button>
-<button onclick="setLang('es')">🇪🇸 SPANISH</button>
-<div class="sep"></div>
-<div class="label">THEME</div>
-<button onclick="setTheme('green')">🟢 Green — Real Theme</button>
-<button onclick="setTheme('pink')">🌸 Red & Pink</button>
-<button onclick="setTheme('yellowpurple')">🟡 Yellow & Purple</button>
-<button onclick="setTheme('orangeblack')">🟠 Orange & Black</button>
-<div class="sep"></div>
-<div class="label">APPEARANCE</div>
-<button onclick="setAppearance('normal')">🌑 Original Dark</button>
-<button onclick="setAppearance('glow')">✨ Glow — Bright Texts</button>
-<button onclick="setAppearance('clean')">🤍 Clean — Simple</button>
-<button onclick="setAppearance('neon')">⚡ Neon — Strong Glow</button>
+  <!-- HEADER -->
+  <header class="header">
+    <a class="logo" href="#top" aria-label="STORM X">
+      <span class="logo-icon" aria-hidden="true">SX</span>
+      <span class="logo-text">STORM<br>X</span>
+    </a>
+
+    <nav class="nav" aria-label="STORM X">
+      <a class="nav-link" href="#story" data-nav="story"><span data-en="My story" data-fr="Mon histoire" data-es="Mi historia">My story</span></a>
+      <a class="nav-link" href="#alok" data-nav="alok">Alok</a>
+      <a class="nav-link" href="#projects" data-nav="projects"><span data-en="Worth my projects" data-fr="Mes projets" data-es="Mis proyectos">Worth my projects</span></a>
+      <a class="nav-link" href="#stack" data-nav="stack"><span data-en="Tech stack" data-fr="Stack technique" data-es="Stack tecnológico">Tech stack</span></a>
+      <a class="nav-link" href="#promise" data-nav="promise"><span data-en="My promise" data-fr="Ma promesse" data-es="Mi promesa">My promise</span></a>
+      <a class="nav-link" href="#links" data-nav="links"><span data-en="Find me" data-fr="Trouve-moi" data-es="Encuéntrame">Find me</span></a>
+    </nav>
+
+    <div class="header-right">
+      <button class="music-btn" id="musicBtn" type="button">▶ RESUME<br>MUSIC</button>
+      <div class="planet-wrap">
+        <button class="planet-btn" id="planetBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="planetMenu">🌍</button>
+        <div class="planet-menu" id="planetMenu" role="menu">
+          <div class="menu-label">LANGUAGE</div>
+          <button type="button" role="menuitem" data-lang-btn="en">🇬🇧 ENGLISH</button>
+          <button type="button" role="menuitem" data-lang-btn="fr">🇫🇷 FRENCH</button>
+          <button type="button" role="menuitem" data-lang-btn="es">🇪🇸 SPANISH</button>
+          <div class="sep"></div>
+          <div class="menu-label">THEME</div>
+          <button type="button" role="menuitem" data-theme-btn="green">🟢 Green — Real Theme</button>
+          <button type="button" role="menuitem" data-theme-btn="pink">🌸 Red &amp; Pink</button>
+          <button type="button" role="menuitem" data-theme-btn="yellowpurple">🟡 Yellow &amp; Purple</button>
+          <button type="button" role="menuitem" data-theme-btn="orangeblack">🟠 Orange &amp; Black</button>
+          <div class="sep"></div>
+          <div class="menu-label">APPEARANCE</div>
+          <button type="button" role="menuitem" data-appear-btn="normal">🌑 Original Dark</button>
+          <button type="button" role="menuitem" data-appear-btn="glow">✨ Glow — Bright Texts</button>
+          <button type="button" role="menuitem" data-appear-btn="clean">🤍 Clean — Simple</button>
+          <button type="button" role="menuitem" data-appear-btn="neon">⚡ Neon — Strong Glow</button>
+        </div>
+      </div>
+      <div class="time-pill">◷ <span id="time">16:57</span> • Kasese, UG</div>
+    </div>
+  </header>
+
+  <nav class="nav-mobile" aria-label="STORM X">
+    <a class="nav-link" href="#story" data-nav="story"><span data-en="My story" data-fr="Mon histoire" data-es="Mi historia">My story</span></a>
+    <a class="nav-link" href="#alok" data-nav="alok">Alok</a>
+    <a class="nav-link" href="#projects" data-nav="projects"><span data-en="Worth my projects" data-fr="Mes projets" data-es="Mis proyectos">Worth my projects</span></a>
+    <a class="nav-link" href="#stack" data-nav="stack"><span data-en="Tech stack" data-fr="Stack technique" data-es="Stack tecnológico">Tech stack</span></a>
+    <a class="nav-link" href="#promise" data-nav="promise"><span data-en="My promise" data-fr="Ma promesse" data-es="Mi promesa">My promise</span></a>
+    <a class="nav-link" href="#links" data-nav="links"><span data-en="Find me" data-fr="Trouve-moi" data-es="Encuéntrame">Find me</span></a>
+  </nav>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero reveal" id="top">
+      <h1>
+        <span class="line" data-en="STORM X," data-fr="STORM X," data-es="STORM X,">STORM X,</span><br>
+        <span class="green" data-en="a self-taught developer" data-fr="un développeur autodidacte" data-es="un desarrollador autodidacta">a self-taught developer</span><br>
+        <span class="line" data-en="from Uganda." data-fr="d'Ouganda." data-es="de Uganda.">from Uganda.</span>
+      </h1>
+
+      <p data-en="I build WhatsApp bots, AI tools, and web platforms — focused on solving real problems where people spend their time. A young builder with a big vision, learning fast and building every day. Perfect in effort, unstoppable in the heart." data-fr="Je crée des bots WhatsApp, des outils IA et des plateformes web — pour résoudre de vrais problèmes là où les gens passent leur temps. Un jeune créateur avec une grande vision, qui apprend vite et construit chaque jour. Parfait dans l'effort, inarrêtable dans le cœur." data-es="Creo bots de WhatsApp, herramientas de IA y plataformas web — para resolver problemas reales donde la gente pasa su tiempo. Un joven creador con una gran visión, aprendiendo rápido y construyendo cada día. Perfecto en esfuerzo, imparable en corazón.">I build <b>WhatsApp bots, AI tools, and web platforms</b> — focused on solving real problems where people spend their time. A young builder with a big vision, learning fast and building every day. Perfect in effort, unstoppable in the heart.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">
+          <span data-en="Worth my projects" data-fr="Mes projets" data-es="Mis proyectos">Worth my projects</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn-secondary" href="#links">
+          <span data-en="Find me" data-fr="Trouve-moi" data-es="Encuéntrame">Find me</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="pills">
+        <a class="pill" href="#contact">
+          <span class="dot" aria-hidden="true"></span>
+          <span data-en="Available for sponsorship &amp; collab" data-fr="Disponible pour parrainage &amp; collab" data-es="Disponible para patrocinio y colaboración">Available for sponsorship &amp; collab</span>
+        </a>
+        <span class="pill">🇺🇬 Uganda</span>
+        <a class="pill" href="#contact">
+          <span aria-hidden="true">💬</span>
+          <span data-en="Free collaboration" data-fr="Collaboration gratuite" data-es="Colaboración gratis">Free collaboration</span>
+        </a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label" data-en="Started Coding" data-fr="Début du Code" data-es="Empezó a Programar">Started Coding</div>
+          <div class="stat-value">Sept 28</div>
+          <div class="stat-sub" data-en="2026 • Self-taught" data-fr="2026 • Autodidacte" data-es="2026 • Autodidacta">2026 • Self-taught</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-en="Real Name" data-fr="Vrai Nom" data-es="Nombre Real">Real Name</div>
+          <div class="stat-value">Febras</div>
+          <div class="stat-sub" data-en="Call me STORM X" data-fr="Appelle-moi STORM X" data-es="Llámame STORM X">Call me STORM X</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-en="Age" data-fr="Âge" data-es="Edad">Age</div>
+          <div class="stat-value">15</div>
+          <div class="stat-sub" data-en="Born 13 March 2011" data-fr="Né le 13 Mars 2011" data-es="Nacido el 13 de Marzo de 2011">Born 13 March 2011</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-en="Education" data-fr="Éducation" data-es="Educación">Education</div>
+          <div class="stat-value" data-en="No Degree" data-fr="Pas de Diplôme" data-es="Sin Título">No Degree</div>
+          <div class="stat-sub" data-en="Self-taught • No PC" data-fr="Autodidacte • Pas de PC" data-es="Autodidacta • Sin PC">Self-taught • No PC</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-en="Dream" data-fr="Rêve" data-es="Sueño">Dream</div>
+          <div class="stat-value" data-en="Success" data-fr="Succès" data-es="Éxito">Success</div>
+          <div class="stat-sub" data-en="Try till I win" data-fr="Essaie jusqu'à gagner" data-es="Intenta hasta ganar">Try till I win</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-en="Built By" data-fr="Créé Par" data-es="Creado Por">Built By</div>
+          <div class="stat-value">Nova Labs</div>
+          <div class="stat-sub">Kasese • Uganda</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- NEXT CHAPTER -->
+    <a class="chapter-dim reveal" href="#story">
+      <span data-en="● Next Chapter ●" data-fr="● Chapitre Suivant ●" data-es="● Siguiente Capítulo ●">● Next Chapter ●</span>
+    </a>
+
+    <!-- RIGHT NOW -->
+    <div class="right-now reveal">
+      <div class="rn-header">
+        <span class="rn-dot" aria-hidden="true"></span>
+        <span class="rn-title" data-en="Right now" data-fr="En ce moment" data-es="Ahora mismo">Right now</span>
+      </div>
+      <div class="rn-text" data-en="I'm focused on building STORM CYBER MD and DARK NOVA AI, learning full-stack development, and helping businesses automate WhatsApp. Based in Kasese, Uganda, building for the world. A disciplined young developer — focused, creative, and unstoppable." data-fr="Je me concentre sur STORM CYBER MD et DARK NOVA AI, j'apprends le développement full-stack et j'aide les entreprises à automatiser WhatsApp. Basé à Kasese, Ouganda, je construis pour le monde. Un jeune développeur discipliné — concentré, créatif et inarrêtable." data-es="Me concentro en construir STORM CYBER MD y DARK NOVA AI, aprendiendo desarrollo full-stack y ayudando a empresas a automatizar WhatsApp. Desde Kasese, Uganda, construyendo para el mundo. Un joven desarrollador disciplinado — enfocado, creativo e imparable.">I'm focused on building <b>STORM CYBER MD</b> and <b>DARK NOVA AI</b>, learning full-stack development, learning full-stack development, and helping businesses automate WhatsApp. Based in Kasese, Uganda, building for the world. A disciplined young developer — focused, creative, and unstoppable.</div>
+    </div>
+
+    <!-- MY STORY -->
+    <section class="section reveal" id="story">
+      <div class="section-label" data-en="Who I am" data-fr="Qui je suis" data-es="Quién soy">Who I am</div>
+      <h2 class="section-title" data-en="My story" data-fr="Mon histoire" data-es="Mi historia">My story</h2>
+      <p class="section-desc" data-en="My real name is Febras, but I love being called STORM X. I am from Uganda. I started coding on September 28, 2026. I never studied coding and I don't have a degree. I am self-taught. I don't have a computer or expensive devices. I just had a dream — if I try and try, I will succeed. I am young, but my mind is sharp, my work is real, and my future is bright. I am becoming perfect, step by step, every day." data-fr="Mon vrai nom est Febras, mais j'aime qu'on m'appelle STORM X. Je viens d'Ouganda. J'ai commencé à coder le 28 septembre 2026. Je n'ai jamais étudié le code et je n'ai pas de diplôme. Je me suis formé seul. Je n'ai pas d'ordinateur ni d'appareils coûteux. J'avais juste un rêve : si j'essaie et j'essaie, je réussirai. Je suis jeune, mais mon esprit est vif, mon travail est réel et mon avenir est brillant. Je deviens parfait, pas à pas, chaque jour." data-es="Mi nombre real es Febras, pero me encanta que me llamen STORM X. Soy de Uganda. Empecé a programar el 28 de septiembre de 2026. Nunca estudié programación y no tengo título. Aprendí solo. No tengo computadora ni dispositivos caros. Solo tenía un sueño: si lo intento e intento, lo lograré. Soy joven, pero mi mente es aguda, mi trabajo es real y mi futuro es brillante. Me estoy volviendo perfecto, paso a paso, cada día.">My real name is <b class="hl">Febras</b>, but I love being called <b class="hl-accent">STORM X</b>. I am from Uganda. I started coding on September 28, 2026. I never studied coding and I don't have a degree. I am self-taught. I don't have a computer or expensive devices. I just had a dream — if I try and try, I will succeed. I am young, but my mind is sharp, my work is real, and my future is bright. I am becoming perfect, step by step, every day.</p>
+
+      <div class="grid2">
+        <article class="card big-card">
+          <div class="card-icon" aria-hidden="true">⚡</div>
+          <h3 class="card-title" data-en="Self-taught journey" data-fr="Parcours autodidacte" data-es="Viaje autodidacta">Self-taught journey</h3>
+          <p class="project-desc" data-en="I never studied coding. I don't have a degree. I don't have a computer or expensive devices. I just had a dream — if I try and try, I will succeed. A young boy with a big dream, learning fast and building every day." data-fr="Je n'ai jamais étudié le codage. Je n'ai pas de diplôme. Je n'ai pas d'ordinateur ni d'appareils coûteux. J'avais juste un rêve : si j'essaie et j'essaie, je réussirai. Un jeune garçon avec un grand rêve, qui apprend vite et construit chaque jour." data-es="Nunca estudié programación. No tengo título. No tengo computadora ni dispositivos caros. Solo tenía un sueño: si lo intento e intento, lo lograré. Un chico con un gran sueño, que aprende rápido y construye cada día.">I never studied coding. I don't have a degree. I don't have a computer or expensive devices. I just had a dream — if I try and try, I will succeed. A young boy with a big dream, learning fast and building every day.</p>
+          <div class="tags">
+            <span class="tag">2026</span>
+            <span class="tag">Self-taught</span>
+            <span class="tag">Uganda</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ALOK -->
+    <section class="section reveal" id="alok">
+      <div class="section-label" data-en="A person who walked with me" data-fr="Une personne qui a marché avec moi" data-es="Una persona que caminó conmigo">A person who walked with me</div>
+      <h2 class="section-title">Alok</h2>
+      <p class="section-desc" data-en="Alok took me in the process. He showed me the way of coding, the way of thinking like a developer, and the way of never giving up. He didn't just teach code — he taught me how to see the future. I respect him from the bottom of my heart. If God grants me success, I will always remember him." data-fr="Alok m'a pris dans le processus. Il m'a montré la voie du codage, la façon de penser comme un développeur, et la façon de ne jamais abandonner. Il ne m'a pas seulement appris le code — il m'a appris à voir l'avenir. Je le respecte du plus profond de mon cœur. Si Dieu m'accorde le succès, je me souviendrai toujours de lui." data-es="Alok me tomó en el proceso. Me mostró el camino de la programación, la forma de pensar como desarrollador y la forma de nunca rendirse. No solo me enseñó código — me enseñó a ver el futuro. Lo respeto desde el fondo de mi corazón. Si Dios me concede el éxito, siempre lo recordaré a él.">Alok took me in the process. He showed me the way of coding, the way of thinking like a developer, and the way of never giving up. He didn't just teach code — he taught me how to see the future. I respect him from the bottom of my heart. If God grants me success, I will always remember him.</p>
+
+      <div class="grid2">
+        <article class="card big-card">
+          <div class="card-icon" aria-hidden="true">🤝</div>
+          <h3 class="card-title" data-en="Thank you, Alok — You took me in" data-fr="Merci, Alok — Tu m'as pris avec toi" data-es="Gracias, Alok — Me tomaste contigo">Thank you, Alok — You took me in</h3>
+          <p class="project-desc" data-en="For the guidance, the patience, and for believing in a young self-taught developer when nobody else did. Not a sponsor — a mentor. Not a boss — a brother. This is bigger than code." data-fr="Pour les conseils, la patience, et pour avoir cru en un jeune développeur autodidacte quand personne d'autre ne l'a fait. Pas un sponsor — un mentor. Pas un patron — un frère. C'est plus grand que le code." data-es="Por la guía, la paciencia y por creer en un joven desarrollador autodidacta cuando nadie más lo hizo. No un patrocinador — un mentor. No un jefe — un hermano. Esto es más grande que el código.">For the guidance, the patience, and for believing in a young self-taught developer when nobody else did. Not a sponsor — a mentor. Not a boss — a brother. This is bigger than code.</p>
+          <div class="tags">
+            <span class="tag" data-en="Guidance" data-fr="Conseils" data-es="Guía">Guidance</span>
+            <span class="tag" data-en="Respect" data-fr="Respect" data-es="Respeto">Respect</span>
+            <span class="tag" data-en="Brotherhood" data-fr="Fraternité" data-es="Hermandad">Brotherhood</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- WHERE MY WORK LIVES -->
+    <section class="section reveal" id="work">
+      <div class="section-label" data-en="Where my work lives" data-fr="Où vit mon travail" data-es="Dónde vive mi trabajo">Where my work lives</div>
+      <h2 class="section-title" data-en="Most platforms where my work is" data-fr="La plupart des plateformes où est mon travail" data-es="La mayoría de plataformas donde está mi trabajo">Most platforms where my work is</h2>
+      <p class="section-desc" data-en="My work is all over WhatsApp — where most people are and spend most of their time. STORM CYBER MD was created to protect groups from spam, unwanted links, and bugs." data-fr="Mon travail est partout sur WhatsApp — là où se trouvent la plupart des gens et où ils passent le plus de temps. STORM CYBER MD a été créé pour protéger les groupes du spam, des liens indésirables et des bugs." data-es="Mi trabajo está por todo WhatsApp — donde está la mayoría de la gente y donde pasan más tiempo. STORM CYBER MD fue creado para proteger grupos del spam, enlaces no deseados y bugs.">My work is all over <b class="hl-accent">WhatsApp</b> — where most people are and spend most of their time. STORM CYBER MD was created to protect groups from spam, unwanted links, and bugs.</p>
+
+      <div class="grid2">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">💬</div>
+          <h3 class="card-title" data-en="Why WhatsApp?" data-fr="Pourquoi WhatsApp ?" data-es="¿Por qué WhatsApp?">Why WhatsApp?</h3>
+          <p class="project-desc" data-en="It's where my people are. Building tools where users live makes them actually useful." data-fr="C'est là où sont mes gens. Créer des outils là où vivent les utilisateurs les rend vraiment utiles." data-es="Es donde está mi gente. Crear herramientas donde viven los usuarios las hace realmente útiles.">It's where my people are. Building tools where users live makes them actually useful.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🔗</div>
+          <h3 class="card-title" data-en="How to pair" data-fr="Comment appairer" data-es="Cómo emparejar">How to pair</h3>
+          <p class="project-desc" data-en="Pair anytime via website or Telegram bot. One QR scan and STORM CYBER MD protects your group." data-fr="Appaire à tout moment via le site web ou le bot Telegram. Un scan QR et STORM CYBER MD protège ton groupe." data-es="Empareja en cualquier momento vía web o bot de Telegram. Un escaneo QR y STORM CYBER MD protege tu grupo.">Pair anytime via website or Telegram bot. One QR scan and STORM CYBER MD protects your group.</p>
+          <a class="card-cta" href="https://t.me/STORMXSYRIX" target="_blank" rel="noopener" data-en="Chat on Telegram →" data-fr="Discuter sur Telegram →" data-es="Chatear en Telegram →">Chat on Telegram →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section reveal" id="projects">
+      <div class="section-label" data-en="Worth my projects" data-fr="Mes projets" data-es="Mis proyectos">Worth my projects</div>
+      <h2 class="section-title" data-en="What I have built" data-fr="Ce que j'ai construit" data-es="Lo que he construido">What I have built</h2>
+
+      <div class="grid2">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🧠</div>
+          <h3 class="card-title">DARK NOVA AI</h3>
+          <div class="card-sub">Intelligent • Sober • Friendly</div>
+          <p class="project-desc" data-en="An AI assistant built to learn, answer, and help — intelligent, sober, and friendly. Still early, but built with real care for real people. It is my second major project and a step toward my AI dream." data-fr="Un assistant IA conçu pour apprendre, répondre et aider — intelligent, sobre et amical. Encore tôt, mais construit avec un vrai soin pour de vraies personnes. C'est mon deuxième grand projet et un pas vers mon rêve IA." data-es="Un asistente de IA creado para aprender, responder y ayudar — inteligente, sobrio y amigable. Todavía temprano, pero construido con verdadero cuidado para personas reales. Es mi segundo gran proyecto y un paso hacia mi sueño de IA.">An AI assistant built to learn, answer, and help — intelligent, sober, and friendly. Still early, but built with real care for real people. It is my second major project and a step toward my AI dream.</p>
+          <div class="tags">
+            <span class="tag">AI</span>
+            <span class="tag">Learning</span>
+            <span class="tag">Helper</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🛡️</div>
+          <h3 class="card-title">STORM CYBER MD</h3>
+          <div class="card-sub" data-en="Advanced Automation Bot" data-fr="Bot d'Automatisation Avancé" data-es="Bot de Automatización Avanzado">Advanced Automation Bot</div>
+          <p class="project-desc" data-en="A multi-device WhatsApp userbot designed for automation, moderation, and problem solving. Currently running on multiple servers, handling real users every day." data-fr="Un userbot WhatsApp multi-appareils conçu pour l'automatisation, la modération et la résolution de problèmes. Actuellement en cours d'exécution sur plusieurs serveurs, gérant de vrais utilisateurs chaque jour." data-es="Un userbot de WhatsApp multi-dispositivo diseñado para automatización, moderación y resolución de problemas. Actualmente ejecutándose en múltiples servidores, manejando usuarios reales cada día.">A multi-device WhatsApp userbot designed for automation, moderation, and problem solving. Currently running on multiple servers, handling real users every day.</p>
+          <div class="tags">
+            <span class="tag">Baileys MD</span>
+            <span class="tag">200+ Commands</span>
+            <span class="tag">Anti-Bug</span>
+          </div>
+        </article>
+
+        <article class="card big-card">
+          <div class="card-icon" aria-hidden="true">🚀</div>
+          <h3 class="card-title">WEB DEPLOYMENT</h3>
+          <div class="card-sub" data-en="24/7 Website Hosting" data-fr="Hébergement Web 24/7" data-es="Alojamiento Web 24/7">24/7 Website Hosting</div>
+          <p class="project-desc" data-en="I design and deploy fast, secure, and professional websites for businesses, creators, and personal brands. 24/7 online with SSL, clean design, and smooth performance." data-fr="Je conçois et déploie des sites web rapides, sûrs et professionnels pour les entreprises, les créateurs et les marques personnelles. En ligne 24/7 avec SSL, design soigné et performances fluides." data-es="Diseño y despliego sitios web rápidos, seguros y profesionales para empresas, creadores y marcas personales. En línea 24/7 con SSL, diseño limpio y rendimiento fluido.">I design and deploy fast, secure, and professional websites for businesses, creators, and personal brands. 24/7 online with SSL, clean design, and smooth performance.</p>
+          <div class="tags">
+            <span class="tag">Hosting</span>
+            <span class="tag">24/7</span>
+            <span class="tag">Web</span>
+          </div>
+        </article>
+
+        <article class="card big-card card-pending">
+          <h3 class="card-title" data-en="🚧 More projects are coming — still pending or in construction" data-fr="🚧 D'autres projets arrivent — encore en attente ou en construction" data-es="🚧 Más proyectos vienen — aún pendientes o en construcción">🚧 More projects are coming — still pending or in construction</h3>
+          <p class="project-desc" data-en="I keep building every day. Some projects wait for the right moment — others are almost ready to launch. Keep watching this space." data-fr="Je construis chaque jour. Certains projets attendent le bon moment — d'autres sont presque prêts à être lancés. Garde un œil sur cet espace." data-es="Sigo construyendo cada día. Algunos proyectos esperan el momento adecuado — otros están casi listos para lanzarse. Sigue mirando este espacio.">I keep building every day. Some projects wait for the right moment — others are almost ready to launch. Keep watching this space.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section class="section reveal" id="stack">
+      <div class="section-label" data-en="Tools I build with" data-fr="Outils avec lesquels je construis" data-es="Herramientas con las que construyo">Tools I build with</div>
+      <h2 class="section-title" data-en="Tech stack" data-fr="Stack technique" data-es="Stack tecnológico">Tech stack</h2>
+      <p class="section-desc" data-en="A trained self-taught developer on many tools. Building and learning with whatever works best — and here is my current stack." data-fr="Un développeur autodidacte entraîné sur de nombreux outils. Construire et apprendre avec ce qui fonctionne le mieux — et voici mon stack actuel." data-es="Un desarrollador autodidacta entrenado en muchas herramientas. Construyendo y aprendiendo con lo que mejor funciona — y esta es mi pila actual.">A trained self-taught developer on many tools. Building and learning with whatever works best — and here is my current stack.</p>
+
+      <div class="stack-grid">
+        <article class="card tech-card"><div class="card-icon" aria-hidden="true">🟨</div><h3 class="card-title">JavaScript</h3></article>
+        <article class="card tech-card"><div class="card-icon" aria-hidden="true">🟩</div><h3 class="card-title">Node.js</h3></article>
+        <article class="card tech-card"><div class="card-icon" aria-hidden="true">🐍</div><h3 class="card-title">Python</h3></article>
+        <article class="card tech-card"><div class="card-icon" aria-hidden="true">🌐</div><h3 class="card-title">HTML</h3></article>
+        <article class="card tech-card"><div class="card-icon" aria-hidden="true">▲</div><h3 class="card-title">Vercel Apps</h3></article>
+        <article class="card tech-card"><div class="card-icon" aria-hidden="true">☁️</div><h3 class="card-title">Render</h3></article>
+        <article class="card tech-card"><div class="card-icon" aria-hidden="true">🚄</div><h3 class="card-title">Railway</h3></article>
+        <article class="card tech-card"><div class="card-icon" aria-hidden="true">🌍</div><h3 class="card-title">Zone.id</h3></article>
+        <article class="card tech-card"><div class="card-icon" aria-hidden="true">📦</div><h3 class="card-title">Netlify</h3></article>
+        <article class="card tech-card"><div class="card-icon" aria-hidden="true">🐙</div><h3 class="card-title">GitHub Pages</h3></article>
+        <article class="card tech-card"><div class="card-icon" aria-hidden="true">⚡</div><h3 class="card-title">Cloudflare</h3></article>
+        <article class="card tech-card"><div class="card-icon" aria-hidden="true">✨</div><h3 class="card-title" data-en="And more" data-fr="Et plus" data-es="Y más">And more</h3></article>
+      </div>
+    </section>
+
+    <!-- PROMISE -->
+    <section class="section reveal" id="promise">
+      <div class="section-label" data-en="My promise" data-fr="Ma promesse" data-es="Mi promesa">My promise</div>
+      <h2 class="section-title" data-en="My Goal — 2030" data-fr="Mon Objectif — 2030" data-es="Mi Meta — 2030">My Goal — 2030</h2>
+
+      <div class="card promise-card">
+        <div class="promise-icon" aria-hidden="true">🏆</div>
+        <h3 class="card-title" data-en="I will be the best by 2030" data-fr="Je serai le meilleur d'ici 2030" data-es="Seré el mejor para 2030">I will be the best by 2030</h3>
+        <p class="project-desc typewrite" data-type="By 2030, I will be the best version of myself — the best developer from Kasese, Uganda, known around the world. Not by luck, but by discipline, by trying every day, by building, learning, and never giving up. From a phone with no PC to a name the world respects. This is my promise. This is my storm."></p>
+      </div>
+    </section>
+
+    <!-- LINKS -->
+    <section class="section reveal" id="links">
+      <div class="section-label" data-en="Find me" data-fr="Trouve-moi" data-es="Encuéntrame">Find me</div>
+      <h2 class="section-title" data-en="Links" data-fr="Liens" data-es="Enlaces">Links</h2>
+
+      <div class="grid2">
+        <article class="card link-card">
+          <div class="card-icon" aria-hidden="true">▶️</div>
+          <h3 class="card-title">YouTube</h3>
+          <div class="card-sub typewrite" data-type="@STORMX-xyz — Watch my journey, my builds, my story."></div>
+          <a class="card-cta" href="https://youtube.com/@STORMX-xyz" target="_blank" rel="noopener" data-en="Watch videos →" data-fr="Regarder les vidéos →" data-es="Ver videos →">Watch videos →</a>
+        </article>
+
+        <article class="card link-card">
+          <div class="card-icon" aria-hidden="true">💬</div>
+          <h3 class="card-title">WhatsApp 1</h3>
+          <div class="card-sub typewrite" data-type="+256 742 842 515 — Message me, let's build something great together."></div>
+          <a class="card-cta" href="https://wa.me/256742842515" target="_blank" rel="noopener" data-en="Message me →" data-fr="Écris-moi →" data-es="Escríbeme →">Message me →</a>
+        </article>
+
+        <article class="card link-card">
+          <div class="card-icon" aria-hidden="true">💬</div>
+          <h3 class="card-title">WhatsApp 2</h3>
+          <div class="card-sub typewrite" data-type="+256 794 110 913 — Always open for collab, ideas &amp; sponsorship."></div>
+          <a class="card-cta" href="https://wa.me/256794110913" target="_blank" rel="noopener" data-en="Message me →" data-fr="Écris-moi →" data-es="Escríbeme →">Message me →</a>
+        </article>
+
+        <article class="card link-card">
+          <div class="card-icon" aria-hidden="true">✈️</div>
+          <h3 class="card-title">Telegram</h3>
+          <div class="card-sub typewrite" data-type="@STORMXSYRIX — Chat fast, pair bots, join the movement."></div>
+          <a class="card-cta" href="https://t.me/STORMXSYRIX" target="_blank" rel="noopener" data-en="Chat on Telegram →" data-fr="Discuter sur Telegram →" data-es="Chatear en Telegram →">Chat on Telegram →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta reveal" id="contact">
+      <div class="cta-panel">
+        <h2 data-en="Got a project in mind?" data-fr="Un projet en tête ?" data-es="¿Tienes un proyecto en mente?">Got a project in mind?</h2>
+        <p data-en="I need total full sponsorship from anyone who wishes. I am available for sponsorship and open to full support from anyone who believes in my vision. Free to collaborate — as long as you know what coding is." data-fr="J'ai besoin d'un parrainage total de toute personne qui le souhaite. Je suis disponible pour un parrainage et ouvert à un soutien complet de tous ceux qui croient en ma vision. Collaboration gratuite — tant que tu connais le code." data-es="Necesito patrocinio total de cualquiera que lo desee. Estoy disponible para patrocinio y abierto a apoyo total de cualquiera que crea en mi visión. Colaboración gratis — siempre que sepas qué es programar.">I need <b>total full sponsorship from anyone who wishes.</b> I am available for sponsorship and open to full support from anyone who believes in my vision. Free to collaborate — as long as you know what coding is.</p>
+        <div class="cta-btns">
+          <a class="btn btn-primary" href="https://wa.me/256742842515" target="_blank" rel="noopener" data-en="💬 Message me on WhatsApp" data-fr="💬 Écris-moi sur WhatsApp" data-es="💬 Escríbeme en WhatsApp">💬 Message me on WhatsApp</a>
+          <a class="btn btn-secondary" href="https://t.me/STORMXSYRIX" target="_blank" rel="noopener" data-en="✈️ Join me on Telegram" data-fr="✈️ Rejoins-moi sur Telegram" data-es="✈️ Únete a mí en Telegram">✈️ Join me on Telegram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span>◫ STORM X — Uganda 🇺🇬</span>
+    <span>© 2026 STORM X</span>
+    <span data-en="BASED IN KASESE BY THE NOVA LABS" data-fr="BASÉ À KASESE PAR NOVA LABS" data-es="BASADO EN KASESE POR NOVA LABS">BASED IN KASESE BY THE NOVA LABS</span>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="BACK">↑ BACK</button>
 </div>
-</div>
-<div class="time-pill mono">◷ <span id="time">16:57</span> • Kasese, UG</div>
-</div>
-</div>
 
-<div class="wrap">
-<div class="hero reveal">
-<h1><span style="color:#fff" data-en="STORM X," data-fr="STORM X," data-es="STORM X,">STORM X,</span><br><span class="green" data-en="a self-taught developer" data-fr="un développeur autodidacte" data-es="un desarrollador autodidacta">a self-taught developer</span><br><span style="color:#fff" data-en="from Uganda." data-fr="d'Ouganda." data-es="de Uganda.">from Uganda.</span></h1>
-<p data-en="I build WhatsApp bots, AI tools, and web platforms — focused on solving real problems where people actually spend their time. A young builder with a big vision, learning fast and building every single day. Perfect in effort, unstoppable in heart." data-fr="Je crée des bots WhatsApp, des outils IA et des plateformes web — pour résoudre de vrais problèmes là où les gens passent leur temps. Un jeune créateur avec une grande vision, qui apprend vite et construit chaque jour. Parfait dans l'effort, inarrêtable dans le cœur." data-es="Creo bots de WhatsApp, herramientas de IA y plataformas web — para resolver problemas reales donde la gente pasa su tiempo. Un joven creador con una gran visión, aprendiendo rápido y construyendo cada día. Perfecto en esfuerzo, imparable en corazón.">I build <b>WhatsApp bots, AI tools, and web platforms</b> — focused on solving real problems where people actually spend their time. A young builder with a big vision, learning fast and building every single day. Perfect in effort, unstoppable in heart.</p>
-<div class="pills"><div class="pill"><span class="dot"></span> <span data-en="Available for sponsorship & collab" data-fr="Disponible pour parrainage & collab" data-es="Disponible para patrocinio y colaboración">Available for sponsorship & collab</span></div><div class="pill">🇺🇬 Uganda</div><div class="pill">💬 <span data-en="Free collaboration" data-fr="Collaboration gratuite" data-es="Colaboración gratis">Free collaboration</span></div></div>
-<div class="stats">
-<div class="stat"><div class="stat-label" data-en="Started Coding" data-fr="Début du Code" data-es="Empezó a Programar">Started Coding</div><div class="stat-value">Sept 28</div><div class="stat-sub" data-en="2026 • Self-taught" data-fr="2026 • Autodidacte" data-es="2026 • Autodidacta">2026 • Self-taught</div></div>
-<div class="stat"><div class="stat-label" data-en="Real Name" data-fr="Vrai Nom" data-es="Nombre Real">Real Name</div><div class="stat-value">Febras</div><div class="stat-sub" data-en="Call me STORM X" data-fr="Appelle-moi STORM X" data-es="Llámame STORM X">Call me STORM X</div></div>
-<div class="stat"><div class="stat-label" data-en="Age" data-fr="Âge" data-es="Edad">Age</div><div class="stat-value">15</div><div class="stat-sub" data-en="Born 13 March 2011" data-fr="Né le 13 Mars 2011" data-es="Nacido el 13 de Marzo de 2011">Born 13 March 2011</div></div>
-<div class="stat"><div class="stat-label" data-en="Education" data-fr="Éducation" data-es="Educación">Education</div><div class="stat-value" data-en="No Degree" data-fr="Pas de Diplôme" data-es="Sin Título">No Degree</div><div class="stat-sub" data-en="Self-taught • No PC" data-fr="Autodidacte • Pas de PC" data-es="Autodidacta • Sin PC">Self-taught • No PC</div></div>
-<div class="stat"><div class="stat-label" data-en="Dream" data-fr="Rêve" data-es="Sueño">Dream</div><div class="stat-value" data-en="Success" data-fr="Succès" data-es="Éxito">Success</div><div class="stat-sub" data-en="Try till I win" data-fr="Essaie jusqu'à gagner" data-es="Intenta hasta ganar">Try till I win</div></div>
-<div class="stat"><div class="stat-label" data-en="Built By" data-fr="Créé Par" data-es="Creado Por">Built By</div><div class="stat-value">Nova Labs</div><div class="stat-sub">Kasese • Uganda</div></div>
-</div>
-</div>
-
-<div class="divider"></div>
-<div class="chapter-dim reveal"><span data-en="● Next Chapter ●" data-fr="● Chapitre Suivant ●" data-es="● Siguiente Capítulo ●">● Next Chapter ●</span></div>
-<div class="right-now reveal"><div class="rn-header"><div class="rn-dot"></div><div class="rn-title" data-en="Right now" data-fr="En ce moment" data-es="Ahora mismo">Right now</div></div><div class="rn-text" data-en="I'm focused on building STORM CYBER MD and DARK NOVA AI, learning full-stack development, and helping businesses automate WhatsApp. Based in Kasese, Uganda, building for the world. A disciplined young developer — focused, creative, and unstoppable." data-fr="Je me concentre sur STORM CYBER MD et DARK NOVA AI, j'apprends le développement full-stack et j'aide les entreprises à automatiser WhatsApp. Basé à Kasese, Ouganda, je construis pour le monde. Un jeune développeur discipliné — concentré, créatif et inarrêtable." data-es="Me concentro en construir STORM CYBER MD y DARK NOVA AI, aprendiendo desarrollo full-stack y ayudando a empresas a automatizar WhatsApp. Desde Kasese, Uganda, construyendo para el mundo. Un joven desarrollador disciplinado — enfocado, creativo e imparable.">I'm focused on building <b style="color:#d0e8d6">STORM CYBER MD</b> and <b style="color:#d0e8d6">DARK NOVA AI</b>, learning full-stack development, and helping businesses automate WhatsApp. Based in Kasese, Uganda, building for the world. A disciplined young developer — focused, creative, and unstoppable.</div></div>
-
-<div style="margin-top:32px" class="reveal"><div class="section-label" data-en="Who I am" data-fr="Qui je suis" data-es="Quién soy">Who I am</div><div class="section-title" data-en="My story" data-fr="Mon histoire" data-es="Mi historia">My story</div><p class="section-desc" data-en="My real name is Febras, but I love being called STORM X. I am from Uganda. I started coding on September 28th, 2026. I never studied coding and I have no degree. I taught myself. I don't have a computer or expensive devices. I just had a dream that if I try and try, I will succeed. I am young, but my mind is sharp, my work is real, and my future is bright. I am becoming perfect, step by step, every single day." data-fr="Mon vrai nom est Febras, mais j'aime qu'on m'appelle STORM X. Je viens d'Ouganda. J'ai commencé à coder le 28 septembre 2026. Je n'ai jamais étudié le code et je n'ai pas de diplôme. Je me suis formé seul. Je n'ai pas d'ordinateur ni d'appareils coûteux. J'avais juste un rêve : si j'essaie et j'essaie, je réussirai. Je suis jeune, mais mon esprit est vif, mon travail est réel et mon avenir est brillant. Je deviens parfait, pas à pas, chaque jour." data-es="Mi nombre real es Febras, pero me encanta que me llamen STORM X. Soy de Uganda. Empecé a programar el 28 de septiembre de 2026. Nunca estudié programación y no tengo título. Aprendí solo. No tengo computadora ni dispositivos caros. Solo tenía un sueño: si lo intento e intento, lo lograré. Soy joven, pero mi mente es aguda, mi trabajo es real y mi futuro es brillante. Me estoy volviendo perfecto, paso a paso, cada día.">My real name is <b style="color:#d0e8d6">Febras</b>, but I love being called <b style="color:#34c07e">STORM X</b>. I am from Uganda 🇺🇬. I started coding on <b>September 28th, 2026</b>. I never studied coding and I have no degree. I taught myself. I don't have a computer or expensive devices. I just had a dream that if I try and try, I will succeed. I am young, but my mind is sharp, my work is real, and my future is bright. I am becoming perfect, step by step, every single day.</p><div class="grid2"><div class="card big-card"><div class="card-icon">⚡</div><div class="card-title" data-en="Self-taught journey" data-fr="Parcours autodidacte" data-es="Viaje autodidacta">Self-taught journey</div><div class="project-desc" data-en="No computer, no degree, no formal training. Just a phone, a dream, and relentless trying. I learned JavaScript, Node.js, and Python by building real things people use on WhatsApp." data-fr="Pas d'ordinateur, pas de diplôme, pas de formation. Juste un téléphone, un rêve et des essais sans relâche. J'ai appris JavaScript, Node.js et Python en créant de vraies choses que les gens utilisent sur WhatsApp." data-es="Sin computadora, sin título, sin formación. Solo un teléfono, un sueño y esfuerzo sin parar. Aprendí JavaScript, Node.js y Python creando cosas reales que la gente usa en WhatsApp.">No computer, no degree, no formal training. Just a phone, a dream, and relentless trying. I learned JavaScript, Node.js, and Python by building real things people use on WhatsApp.</div><div class="tags"><span class="tag">2026</span><span class="tag">Self-taught</span><span class="tag">Uganda</span></div></div></div></div>
-
-<div style="margin-top:32px" class="reveal"><div class="section-label" data-en="A person who walked with me" data-fr="Une personne qui a marché avec moi" data-es="Una persona que caminó conmigo">A person who walked with me</div><div class="section-title">Alok</div><p class="section-desc" data-en="Alok took me in the process. He walked with me, guided me, and helped me grow in this journey. He believed in STORM X and helped me become stronger. Real respect, real brotherhood. This is a new chapter — stronger, wiser, bigger dreams." data-fr="Alok m'a pris dans le processus. Il a marché avec moi, m'a guidé et m'a aidé à grandir dans ce voyage. Il a cru en STORM X et m'a aidé à devenir plus fort. Vrai respect, vraie fraternité. C'est un nouveau chapitre — plus fort, plus sage, de plus grands rêves." data-es="Alok me tomó en el proceso. Caminó conmigo, me guió y me ayudó a crecer en este viaje. Creyó en STORM X y me ayudó a ser más fuerte. Respeto real, hermandad real. Este es un nuevo capítulo — más fuerte, más sabio, sueños más grandes.">Alok took me in the process. He walked with me, guided me, and helped me grow in this journey. He believed in STORM X and helped me become stronger. Real respect, real brotherhood. This is a new chapter — stronger, wiser, bigger dreams.</p><div class="grid2"><div class="card big-card"><div class="card-icon">🤝</div><div class="card-title" style="font-size:16px" data-en="Thank you, Alok — You took me in" data-fr="Merci, Alok — Tu m'as pris avec toi" data-es="Gracias, Alok — Me tomaste contigo">Thank you, Alok — You took me in</div><div class="project-desc" data-en="For the guidance, the patience, and for taking me in the process when I was still growing. Your support keeps NOVA LABS moving forward." data-fr="Pour les conseils, la patience, et pour m'avoir pris dans le processus quand je grandissais encore. Ton soutien fait avancer NOVA LABS." data-es="Por la guía, la paciencia y por tomarme en el proceso cuando aún estaba creciendo. Tu apoyo hace avanzar a NOVA LABS.">For the guidance, the patience, and for taking me in the process when I was still growing. Your support keeps NOVA LABS moving forward.</div><div class="tags"><span class="tag" data-en="Guidance" data-fr="Conseils" data-es="Guía">Guidance</span><span class="tag" data-en="Respect" data-fr="Respect" data-es="Respeto">Respect</span><span class="tag" data-en="Brotherhood" data-fr="Fraternité" data-es="Hermandad">Brotherhood</span></div></div></div></div>
-
-<div style="margin-top:32px" class="reveal"><div class="section-label" data-en="Where my work lives" data-fr="Où vit mon travail" data-es="Dónde vive mi trabajo">Where my work lives</div><div class="section-title" data-en="Most platforms where my work is" data-fr="La plupart des plateformes où est mon travail" data-es="La mayoría de plataformas donde está mi trabajo">Most platforms where my work is</div><p class="section-desc" data-en="My work is all over WhatsApp — where most people are and spend most of their time. STORM CYBER MD was created to protect groups from spam, unwanted links, and bugs." data-fr="Mon travail est partout sur WhatsApp — là où la plupart des gens sont et passent leur temps. STORM CYBER MD a été créé pour protéger les groupes du spam, des liens indésirables et des bugs." data-es="Mi trabajo está en todo WhatsApp — donde está la mayoría de la gente y pasa su tiempo. STORM CYBER MD fue creado para proteger grupos del spam, enlaces no deseados y errores.">My work is all over <b style="color:#34c07e">WhatsApp</b> — where most people are and spend most of their time. STORM CYBER MD was created to protect groups from spam, unwanted links, and bugs.</p><div class="grid2"><div class="card"><div class="card-icon">💬</div><div class="card-title" data-en="Why WhatsApp?" data-fr="Pourquoi WhatsApp ?" data-es="¿Por qué WhatsApp?">Why WhatsApp?</div><div class="project-desc" data-en="It's where my people are. Building tools where users live makes them actually useful." data-fr="C'est là où sont mes gens. Créer des outils là où vivent les utilisateurs les rend vraiment utiles." data-es="Es donde está mi gente. Crear herramientas donde viven los usuarios las hace realmente útiles.">It's where my people are. Building tools where users live makes them actually useful.</div></div><div class="card"><div class="card-icon">🔗</div><div class="card-title" data-en="How to pair" data-fr="Comment appairer" data-es="Cómo emparejar">How to pair</div><div class="project-desc" data-en="Pair anytime via website or Telegram bot. One QR scan and STORM CYBER MD protects your group." data-fr="Appaire à tout moment via le site ou le bot Telegram. Un scan QR et STORM CYBER MD protège ton groupe." data-es="Empareja en cualquier momento vía web o bot de Telegram. Un escaneo QR y STORM CYBER MD protege tu grupo.">Pair anytime via website or Telegram bot. One QR scan and STORM CYBER MD protects your group.</div></div></div></div>
-
-<div style="margin-top:32px" class="reveal"><div class="section-label" data-en="Worth my projects" data-fr="Mes projets" data-es="Mis proyectos">Worth my projects</div><div class="section-title" data-en="What I have built" data-fr="Ce que j'ai construit" data-es="Lo que he construido">What I have built</div><div class="grid2"><div class="card"><div class="card-icon">🧠</div><div class="card-title">DARK NOVA AI</div><div class="card-sub">Intelligent • Sober • Friendly</div><div class="project-desc" data-en="An intelligent AI assistant that helps new developers grow and discover their better talents. Built by NOVA LABS — dark, smart, and powerful." data-fr="Un assistant IA intelligent qui aide les nouveaux développeurs à grandir et découvrir leurs meilleurs talents. Créé par NOVA LABS — sombre, intelligent et puissant." data-es="Un asistente de IA inteligente que ayuda a nuevos desarrolladores a crecer y descubrir sus mejores talentos. Creado por NOVA LABS — oscuro, inteligente y poderoso.">An intelligent AI assistant that helps new developers grow and discover their better talents. Built by NOVA LABS — dark, smart, and powerful.</div><div class="tags"><span class="tag">AI</span><span class="tag">Learning</span><span class="tag">Helper</span></div></div><div class="card"><div class="card-icon">🛡️</div><div class="card-title">STORM CYBER MD</div><div class="card-sub" data-en="Advanced Automation Bot" data-fr="Bot d'automatisation avancé" data-es="Bot de automatización avanzado">Advanced Automation Bot</div><div class="project-desc" data-en="An advanced automation bot to control and keep WhatsApp groups safe. Protects from bugs, spam, and unwanted links." data-fr="Un bot d'automatisation avancé pour contrôler et garder les groupes WhatsApp en sécurité. Protège des bugs, du spam et des liens indésirables." data-es="Un bot de automatización avanzado para controlar y mantener seguros los grupos de WhatsApp. Protege de errores, spam y enlaces no deseados.">An advanced automation bot to control and keep WhatsApp groups safe. Protects from bugs, spam, and unwanted links.</div><div class="tags"><span class="tag">Baileys MD</span><span class="tag">200+ Commands</span><span class="tag">Anti-Bug</span></div></div><div class="card big-card"><div class="card-icon">🚀</div><div class="card-title">WEB DEPLOYMENT</div><div class="card-sub" data-en="24/7 Website Hosting" data-fr="Hébergement 24/7" data-es="Alojamiento 24/7">24/7 Website Hosting</div><div class="project-desc" data-en="Deploy small websites to run 24/7 without stopping. Pairing sites or any type of website apart from bots that need a lot of RAM." data-fr="Déploie des petits sites web pour tourner 24/7 sans s'arrêter. Sites d'appairage ou tout type de site sauf les bots qui ont besoin de beaucoup de RAM." data-es="Despliega sitios web pequeños para funcionar 24/7 sin parar. Sitios de emparejamiento o cualquier tipo de sitio excepto bots que necesitan mucha RAM.">Deploy small websites to run 24/7 without stopping. Pairing sites or any type of website apart from bots that need a lot of RAM.</div><div class="tags"><span class="tag">Hosting</span><span class="tag">24/7</span><span class="tag">Web</span></div></div></div><div class="card" style="margin-top:12px;text-align:center;padding:22px"><div class="card-title" data-en="🚧 More projects are coming — still pending or in construction" data-fr="🚧 Plus de projets arrivent — en attente ou en construction" data-es="🚧 Más proyectos vienen — pendientes o en construcción">🚧 More projects are coming — still pending or in construction</div><div class="project-desc" style="margin-bottom:0" data-en="I am building every day. New ideas are being tested and will be released soon." data-fr="Je construis chaque jour. De nouvelles idées sont testées et sortiront bientôt." data-es="Construyo cada día. Nuevas ideas se están probando y saldrán pronto.">I am building every day. New ideas are being tested and will be released soon.</div></div></div>
-
-<div style="margin-top:32px" class="reveal"><div class="section-label" data-en="Tools I build with" data-fr="Outils avec lesquels je construis" data-es="Herramientas con las que construyo">Tools I build with</div><div class="section-title" data-en="Tech stack" data-fr="Stack technique" data-es="Stack tecnológico">Tech stack</div><p class="section-desc" data-en="JavaScript is my main language. Node.js for bots, Python for AI, HTML for the web, and modern hosting to keep everything online 24/7." data-fr="JavaScript est mon langage principal. Node.js pour les bots, Python pour l'IA, HTML pour le web, et un hébergement moderne pour tout garder en ligne 24/7." data-es="JavaScript es mi lenguaje principal. Node.js para bots, Python para IA, HTML para la web, y alojamiento moderno para mantener todo en línea 24/7.">JavaScript is my main language. Node.js for bots, Python for AI, HTML for the web, and modern hosting to keep everything online 24/7.</p><div class="grid2"><div class="card"><div class="card-icon">🟨</div><div class="card-title">JavaScript</div></div><div class="card"><div class="card-icon">🟩</div><div class="card-title">Node.js</div></div><div class="card"><div class="card-icon">🐍</div><div class="card-title">Python</div></div><div class="card"><div class="card-icon">🌐</div><div class="card-title">HTML</div></div><div class="card"><div class="card-icon">▲</div><div class="card-title">Vercel Apps</div></div><div class="card"><div class="card-icon">🟢</div><div class="card-title">Render</div></div><div class="card"><div class="card-icon">🚂</div><div class="card-title">Railway</div></div><div class="card"><div class="card-icon">🟣</div><div class="card-title">Zone.id</div></div><div class="card"><div class="card-icon">☁️</div><div class="card-title">Netlify</div></div><div class="card"><div class="card-icon">🐙</div><div class="card-title">GitHub Pages</div></div><div class="card"><div class="card-icon">🛡️</div><div class="card-title">Cloudflare</div></div><div class="card"><div class="card-icon">⚙️</div><div class="card-title" data-en="And more" data-fr="Et plus" data-es="Y más">And more</div></div></div></div>
-
-<div style="margin-top:32px" class="reveal"><div class="section-label" data-en="My promise" data-fr="Ma promesse" data-es="Mi promesa">My promise</div><div class="section-title" data-en="My Goal — 2030" data-fr="Mon Objectif — 2030" data-es="Mi Meta — 2030">My Goal — 2030</div><div class="card big-card" style="text-align:center;padding:26px"><div style="font-size:36px">🏆</div><div class="card-title" style="font-size:18px;margin-top:8px" data-en="I will be the best by 2030" data-fr="Je serai le meilleur d'ici 2030" data-es="Seré el mejor para 2030">I will be the best by 2030</div><div class="project-desc typewrite" data-type="By 2030, I will be the best version of myself — the best developer from Kasese, Uganda, known around the world. Not by luck, but by discipline, by trying every day, by building, learning, and never giving up. From a phone with no PC to a name the world respects. This is my promise. This is my storm."> </div></div></div>
-
-<div style="margin-top:32px" class="reveal"><div class="section-label" data-en="Find me" data-fr="Trouve-moi" data-es="Encuéntrame">Find me</div><div class="section-title" data-en="Links" data-fr="Liens" data-es="Enlaces">Links</div><div class="grid2"><div class="card link-card"><div class="card-icon">▶️</div><div class="card-title">YouTube</div><div class="card-sub typewrite" data-type="@STORMX-xyz — Watch my journey, my builds, my story."> </div><a href="https://www.youtube.com/@STORMX-xyz" target="_blank" data-en="Watch videos →" data-fr="Regarder les vidéos →" data-es="Ver videos →">Watch videos →</a></div><div class="card link-card"><div class="card-icon">💬</div><div class="card-title">WhatsApp 1</div><div class="card-sub typewrite" data-type="+256 742 842 515 — Message me, let's build something great together."> </div><a href="http://wa.me/256742842515" target="_blank" data-en="Message me →" data-fr="Écris-moi →" data-es="Escríbeme →">Message me →</a></div><div class="card link-card"><div class="card-icon">💬</div><div class="card-title">WhatsApp 2</div><div class="card-sub typewrite" data-type="+256 794 110 913 — Always open for collab, ideas & sponsorship."> </div><a href="http://wa.me/256794110913" target="_blank" data-en="Message me →" data-fr="Écris-moi →" data-es="Escríbeme →">Message me →</a></div><div class="card link-card"><div class="card-icon">✈️</div><div class="card-title">Telegram</div><div class="card-sub typewrite" data-type="@STORMXSYRIX — Chat fast, pair bots, join the movement."> </div><a href="https://t.me/STORMXSYRIX" target="_blank" data-en="Chat on Telegram →" data-fr="Discuter sur Telegram →" data-es="Chatear en Telegram →">Chat on Telegram →</a></div></div></div>
-
-<div class="cta reveal"><h2 data-en="Got a project in mind?" data-fr="Un projet en tête ?" data-es="¿Tienes un proyecto en mente?">Got a project in mind?</h2><p data-en="I need total full sponsorship from anyone who wishes. I am available for sponsorship and open to full support from anyone who believes in my vision. Free to collaborate — as long as you know what coding is." data-fr="J'ai besoin d'un parrainage total de toute personne qui le souhaite. Je suis disponible pour un parrainage et ouvert à un soutien complet de tous ceux qui croient en ma vision. Collaboration gratuite — tant que tu connais le code." data-es="Necesito patrocinio total de cualquiera que lo desee. Estoy disponible para patrocinio y abierto a apoyo total de cualquiera que crea en mi visión. Colaboración gratis — siempre que sepas qué es programar.">I need <b style="color:#e2f3e8">total full sponsorship from anyone who wishes.</b> I am available for sponsorship and open to full support from anyone who believes in my vision. Free to collaborate — as long as you know what coding is.</p><div class="cta-btns"><a class="btn btn-primary" href="http://wa.me/256742842515" target="_blank" data-en="💬 Message me on WhatsApp" data-fr="💬 Écris-moi sur WhatsApp" data-es="💬 Escríbeme en WhatsApp">💬 Message me on WhatsApp</a><a class="btn btn-secondary" href="https://t.me/STORMXSYRIX" target="_blank" data-en="✈️ Join me on Telegram" data-fr="✈️ Rejoins-moi sur Telegram" data-es="✈️ Únete a mí en Telegram">✈️ Join me on Telegram</a></div></div>
-</div>
-
-<div class="footer"><span>◫ STORM X — Uganda 🇺🇬</span><span>© 2026 STORM X</span><span data-en="BASED IN KASESE BY THE NOVA LABS" data-fr="BASÉ À KASESE PAR NOVA LABS" data-es="BASADO EN KASESE POR NOVA LABS">BASED IN KASESE BY THE NOVA LABS</span></div>
-</div>
-
-<script>
-function upd(){const el=document.getElementById('time');if(el)el.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false})}
-upd();setInterval(upd,60000);
-function triggerLightning(){const l=document.getElementById('lightning');l.classList.remove('active');void l.offsetWidth;l.classList.add('active');setTimeout(()=>l.classList.remove('active'),800)}
-setInterval(triggerLightning,4000);setTimeout(triggerLightning,2000);
-// MOVING STARS - 55 GLOWING DOTS
-(function(){const wrap=document.getElementById('starsMove');for(let i=0;i<55;i++){const s=document.createElement('div');s.className='mstar';let size=5+Math.random()*5;s.style.width=size+'px';s.style.height=size+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.opacity=0.5+Math.random()*0.5;s.style.animationDuration=(6+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*8)+'s';wrap.appendChild(s)}})();
-const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.12});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-const typeObs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){startType(e.target);typeObs.unobserve(e.target)}})},{threshold:0.4});
-document.querySelectorAll('.typewrite').forEach(el=>typeObs.observe(el));
-function startType(el){const txt=el.getAttribute('data-type')||'';let i=0;el.textContent='';const iv=setInterval(()=>{el.textContent+=txt[i];i++;if(i>=txt.length){clearInterval(iv);el.classList.add('done')}},28)}
-function togglePlanetMenu(e){e.stopPropagation();document.getElementById('planetMenu').classList.toggle('open')}
-document.addEventListener('click',()=>{const m=document.getElementById('planetMenu');if(m)m.classList.remove('open')});
-function setLang(l){document.querySelectorAll('[data-en]').forEach(el=>{const v=el.getAttribute('data-'+l);if(v){if(el.querySelector('b')){el.innerHTML=v}else{el.textContent=v}}});document.getElementById('planetBtn').textContent=l==='en'?'🌍':l==='fr'?'🇫🇷':'🇪🇸';document.getElementById('planetMenu').classList.remove('open')}
-function setTheme(t){document.body.classList.remove('theme-pink','theme-yellowpurple','theme-orangeblack');if(t==='pink')document.body.classList.add('theme-pink');if(t==='yellowpurple')document.body.classList.add('theme-yellowpurple');if(t==='orangeblack')document.body.classList.add('theme-orangeblack');document.getElementById('planetMenu').classList.remove('open')}
-function setAppearance(a){document.body.classList.remove('appear-glow','appear-clean','appear-neon');if(a==='glow')document.body.classList.add('appear-glow');if(a==='clean')document.body.classList.add('appear-clean');if(a==='neon')document.body.classList.add('appear-neon');document.getElementById('planetMenu').classList.remove('open')}
-let musicPlaying=false,userStopped=false,ytCreated=false;
-const audio=document.getElementById('heroAudio');
-function updateMusicBtn(){const b=document.getElementById('musicBtn');if(b)b.innerHTML=musicPlaying?'⏸ STOP<br>MUSIC':'▶ RESUME<br>MUSIC'}
-function startYT(){if(ytCreated)return;ytCreated=true;const wrap=document.getElementById('ytWrap');wrap.innerHTML='<iframe src="https://www.youtube.com/embed/hiwmO-qnPpo?autoplay=1&controls=0&loop=0&playsinline=1&mute=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';setTimeout(()=>{wrap.innerHTML='<iframe src="https://www.youtube.com/embed/hiwmO-qnPpo?autoplay=1&controls=0&loop=0&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>'},300)}
-function tryStartMusic(){if(userStopped)return;if(audio){audio.volume=1;audio.muted=false;let p=audio.play();if(p){p.then(()=>{musicPlaying=true;updateMusicBtn()}).catch(()=>{})}}startYT();musicPlaying=true;updateMusicBtn()}
-function enterSite(){document.getElementById('barrier').classList.add('hide');document.getElementById('pageBlur').classList.add('clear');userStopped=false;tryStartMusic()}
-function toggleMusic(e){if(e)e.stopPropagation();if(musicPlaying){if(audio)audio.pause();const f=document.querySelector('#ytWrap iframe');if(f){f.src='about:blank';ytCreated=false}musicPlaying=false;userStopped=true}else{userStopped=false;tryStartMusic()}updateMusicBtn()}
-if(audio){audio.addEventListener('ended',()=>{musicPlaying=false;updateMusicBtn()})}
-</script>
+<script src="script.js"></script>
 </body>
-  </html>
+</html>
