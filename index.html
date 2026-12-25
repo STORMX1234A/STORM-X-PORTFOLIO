@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STORM X | DARK NOVA AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#08080c;--bg-soft:#111116;--surface:#15151d;--card:#15151d;--border:rgba(255,255,255,0.08);--text:#f3f3f8;--muted:#9c9cb2;--muted-2:#64647c;--accent:#6fae8a;--gold:#a3d9bb;--green:#6fae8a;--green2:#a3d9bb}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;min-height:100vh;scroll-behavior:smooth}
+body.appear-light{--bg:#eef2ee;--card:#ffffff;--border:rgba(0,0,0,0.09);--green:#4a7a55;--green2:#5a8f66;--muted:#5a6a5a;--text:#162116;--accent:#5a8f66}
+body.appear-dark{--bg:#08080c;--card:#15151d;--border:rgba(255,255,255,0.08);--green:#6fae8a;--green2:#a3d9bb;--muted:#9c9cb2;--text:#f3f3f8;--accent:#6fae8a}
+body.theme-pink{--bg:#14060f!important;--card:#241019!important;--border:rgba(255,140,170,0.2)!important;--green:#ff8fb3!important;--green2:#ffb3c8!important;--muted:#c9a0b8!important;--text:#ffe8f0!important;--accent:#ff8fb3!important}
+body.theme-yellowpurple{--bg:#12081a!important;--card:#1d122a!important;--border:rgba(255,210,40,0.22)!important;--green:#ffd828!important;--green2:#c9a0ff!important;--muted:#c9b8e0!important;--text:#fff8e0!important;--accent:#ffd828!important}
+body.theme-orangeblack{--bg:#0f0800!important;--card:#1d1005!important;--border:rgba(255,160,80,0.22)!important;--green:#ff9a4d!important;--green2:#ffb347!important;--muted:#d8b896!important;--text:#fff0dd!important;--accent:#ff9a4d!important}
+.mono{font-family:'JetBrains Mono',monospace}
+body::before{content:'';position:fixed;inset:0;z-index:-3;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px);background-size:64px 64px;pointer-events:none}
+body::after{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 1200px 700px at 10% -10%, rgba(111,174,138,.14), transparent 60%),radial-gradient(ellipse 950px 650px at 100% 10%, rgba(163,217,187,.09), transparent 55%),transparent;pointer-events:none}
+#starsMove{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.mstar{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px var(--accent);animation:starFloat linear infinite}
+@keyframes starFloat{0%{transform:translateY(0) translateX(0);opacity:.5}50%{transform:translateY(-30px) translateX(16px);opacity:1}100%{transform:translateY(14px) translateX(-10px);opacity:.5}}
+.lightning{position:fixed;top:0;right:0;width:32%;height:38%;z-index:-1;pointer-events:none;opacity:0}
+.lightning.active{animation:flash .35s ease-out}
+@keyframes flash{0%{opacity:0}20%{opacity:.5}40%{opacity:0}60%{opacity:.35}100%{opacity:0}}
+.lightning svg{position:absolute;width:100%;height:100%}
+.lightning path{stroke:var(--accent);stroke-width:0.8;fill:none;filter:drop-shadow(0 0 3px var(--accent));opacity:.8}
+/* INTRO FIXED LIKE HIS - NO fast riseSoft, slow staggered fadeInUp */
+#pageWrap{will-change:transform,opacity,filter}
+.reveal{opacity:0;transform:translateY(22px) scaleY(1.03);filter:blur(6px);transition:opacity 1.15s ease,transform 1.15s cubic-bezier(0.22,1,0.36,1),filter 1.15s ease;transition-delay:var(--reveal-delay,0s);will-change:transform,opacity,filter;transform-origin:top}
+.reveal.visible{opacity:1;transform:translateY(0) scaleY(1);filter:blur(0)}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px) scaleY(1.03);filter:blur(6px)}to{opacity:1;transform:translateY(0) scaleY(1);filter:blur(0)}}
+/* HERO STAGGER LIKE DsPrimis */
+.hero-anim{animation:fadeInUp .8s ease both}
+.hero-anim-1{animation-delay:0s}.hero-anim-2{animation-delay:.1s}.hero-anim-3{animation-delay:.16s}.hero-anim-4{animation-delay:.2s}.hero-anim-5{animation-delay:.26s}.hero-anim-6{animation-delay:.32s}
+section{padding:72px 0 60px;border-top:1px solid var(--border)}
+section:first-of-type{border-top:none}
+.header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:rgba(10,10,14,0.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);gap:6px}
+body.appear-light .header{background:rgba(238,242,238,0.92)}
+.logo{display:flex;align-items:center;gap:8px;position:relative;padding-bottom:4px}
+/* GREEN UNDERLINE UNDER LOGO LIKE HIS */
+.logo::after{content:'';position:absolute;left:40px;bottom:-2px;width:72px;height:3px;border-radius:4px;background:linear-gradient(90deg,#a3d9bb,#6fae8a,#274a3a)}
+.logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#6fae8a,#274a3a);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:11px}
+/* LOGO ONE LINE - STORM X, NOT STORM / X */
+.logo-text{font-weight:700;font-size:15px;line-height:1;white-space:nowrap}
+.header-right{display:flex;align-items:center;gap:8px}
+.time-pill{display:flex;align-items:center;gap:5px;background:var(--bg-soft);border:1px solid var(--border);padding:7px 10px;border-radius:20px;font-size:11px;color:var(--muted);white-space:nowrap}
+.burger{width:32px;height:32px;border-radius:9px;background:rgba(111,174,138,0.12);border:1px solid var(--border);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.burger span{display:block;width:16px;height:2px;border-radius:2px;background:var(--text)}
+#menuOverlay{position:fixed;inset:0;z-index:999;display:none;align-items:flex-start;justify-content:flex-end;padding:64px 12px 12px;background:rgba(0,0,0,0.25)}
+#menuOverlay.open{display:flex}
+body.menu-open #pageWrap{filter:blur(8px);pointer-events:none;user-select:none}
+.menu-box{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;width:100%;max-width:280px;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.menu-box h3{font-size:13px;letter-spacing:.14em;font-family:'JetBrains Mono',monospace;color:var(--muted);margin:2px 4px 10px}
+.menu-box button{display:flex;justify-content:space-between;width:100%;text-align:left;padding:13px 12px;background:rgba(111,174,138,0.06);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:14px;cursor:pointer;margin-bottom:8px}
+.back-btn{background:transparent!important;border:none!important;padding:4px 4px 12px!important;color:var(--green)!important;font-weight:700}
+.wrap{max-width:740px;margin:0 auto;padding:22px 16px 0;position:relative;z-index:1}
+.hero{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom, black 0%, black 55%, transparent 95%);mask-image:linear-gradient(to bottom, black 0%, black 55%, transparent 95%)}
+.hero h1{font-size:clamp(52px,14vw,88px);line-height:0.92;letter-spacing:-0.02em;font-weight:700;margin-bottom:18px;color:#fff;text-shadow:none;text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:10px}
+.hero-underline{width:84px;height:4px;border-radius:4px;margin-top:2px;margin-bottom:18px;background:linear-gradient(90deg,#a3d9bb,#6fae8a,#274a3a)}
+/* BG STORM X - MORE BLUE GLOW */
+.hero-outline{position:absolute;right:6px;top:0;z-index:-1;display:flex;flex-direction:column;align-items:center;line-height:1;opacity:.9;pointer-events:none}
+.hero-outline span{font-size:20px;font-weight:800;line-height:1.25;color:transparent;-webkit-text-stroke:1.5px #4da6ff;text-shadow:0 0 14px #00bfff,0 0 28px #4da6ff,0 0 42px #0077ff;filter:drop-shadow(0 0 8px #00bfff);animation:bluePipe 2.4s linear infinite}
+.hero-outline span:nth-child(2){animation-delay:.2s}.hero-outline span:nth-child(3){animation-delay:.4s}.hero-outline span:nth-child(4){animation-delay:.6s}.hero-outline span:nth-child(5){animation-delay:.8s}.hero-outline span:nth-child(6){animation-delay:1s}
+@keyframes bluePipe{0%{-webkit-text-stroke-color:#00bfff;text-shadow:0 0 14px #00bfff,0 0 28px #4da6ff}50%{-webkit-text-stroke-color:#4da6ff;text-shadow:0 0 20px #4da6ff,0 0 40px #0077ff}100%{-webkit-text-stroke-color:#00bfff;text-shadow:0 0 14px #00bfff,0 0 28px #4da6ff}}
+.hero p{color:var(--muted);line-height:1.75;font-size:15.5px;max-width:560px}
+.hero b,.kw{color:#fff;font-weight:700}
+.kw{color:var(--gold)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pill{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);padding:9px 14px;border-radius:24px;font-size:13px;color:#a3d9bb}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#3ee08a;box-shadow:0 0 10px #3ee08a;animation:blinkDot 2s infinite}
+.offline-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b;animation:blinkRed 1.1s ease-in-out infinite;flex-shrink:0}
+.offline-row{display:flex;align-items:center;gap:6px;font-size:11px;color:#ff6b6b;font-family:'JetBrains Mono',monospace;margin-top:12px}
+@keyframes blinkDot{0%,100%{opacity:1;box-shadow:0 0 10px #3ee08a}50%{opacity:.25;box-shadow:0 0 2px #3ee08a}}
+@keyframes blinkRed{0%,100%{opacity:1;box-shadow:0 0 10px #ff3b3b}50%{opacity:.2;box-shadow:0 0 2px #ff3b3b}}
+/* RIGHT NOW BOX LIKE HIS - BEFORE READ PART */
+.hero-focus{margin-top:30px;max-width:560px;display:flex;gap:16px;border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:20px 22px}
+.hero-focus-bar{width:3px;border-radius:3px;background:linear-gradient(180deg,#a3d9bb,#6fae8a,#274a3a);flex-shrink:0}
+.hero-focus-label{display:block;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#a3d9bb;margin-bottom:6px}
+.hero-focus-text{font-size:.92rem;color:var(--text);line-height:1.5}
+.hero-focus-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hero-term-pill{display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--text);background:var(--bg-soft);border:1px solid var(--border);padding:6px 14px;border-radius:99px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);margin:28px 0}
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface);animation:fadeInUp 1s ease .4s both}
+.stat-cell{padding:22px 20px;border-right:1px solid var(--border);transition:background .2s ease}
+.stat-cell:last-child{border-right:none}
+.stat-cell:hover{background:var(--bg-soft)}
+.stat-num{font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:700;color:#f3f3f8}
+.stat-lbl{font-size:.7rem;color:#9c9cb2;margin-top:4px;letter-spacing:.02em}
+@media(max-width:640px){.stat-strip{grid-template-columns:repeat(2,1fr)}.stat-cell{border-bottom:1px solid var(--border)}.stat-cell:nth-child(2n){border-right:none}.stat-cell:nth-child(3),.stat-cell:nth-child(4){border-bottom:none}}
+.right-now{border-radius:20px;padding:18px;background:var(--surface);border:1px solid var(--border);position:relative}
+.right-now::before{content:'';position:absolute;left:0;top:20px;bottom:20px;width:3px;background:var(--green)}
+.rn-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-left:12px}
+.rn-dot{width:10px;height:10px;background:#3ee08a;border-radius:50%;box-shadow:0 0 0 4px rgba(62,224,138,0.2),0 0 16px #3ee08a;animation:blinkDot 2s infinite}
+.rn-title{font-weight:700;font-size:15px}
+.rn-text{color:var(--muted);font-size:14px;line-height:1.75;padding-left:12px}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;color:var(--green);text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.section-label::before{content:'';width:28px;height:2px;background:var(--green)}
+.section-title{font-size:28px;font-weight:700;margin-bottom:12px;color:var(--gold)}
+.section-desc{color:var(--muted);font-size:14.5px;line-height:1.75;margin-bottom:20px;max-width:600px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stack-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stack-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px 12px 20px;text-align:center}
+.stack-card .big-icon{font-size:38px;line-height:1;margin-bottom:14px;display:block}
+.stack-card .stack-name{font-weight:600;font-size:15px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}
+.card-icon{width:46px;height:46px;border-radius:12px;background:rgba(111,174,138,0.1);border:1px solid rgba(111,174,138,0.14);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px}
+.card-title{font-weight:600;font-size:14.5px}
+.card-sub{font-size:11px;color:#64647c;font-family:'JetBrains Mono',monospace;margin-top:3px}
+.project-desc{font-size:13px;color:var(--muted);margin:10px 0 12px;line-height:1.7}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:10.5px;padding:4px 9px;border-radius:8px;background:rgba(111,174,138,0.09);border:1px solid rgba(111,174,138,0.14);color:#7da394;font-family:'JetBrains Mono',monospace}
+.big-card{grid-column:span 2}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.big-card{grid-column:span 1}}
+.link-card a{color:var(--green);text-decoration:none;font-weight:600;font-size:13px;display:inline-flex;gap:6px;margin-top:12px}
+.btn{border-radius:26px;padding:14px 26px;font-weight:600;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;justify-content:center}
+.btn-primary{background:linear-gradient(135deg,#a3d9bb,#6fae8a 55%,#274a3a);color:#0c1610}
+.btn-secondary{background:rgba(255,255,255,0.05);border:1px solid rgba(163,217,187,0.18);color:#c8ddd0}
+.cta{text-align:center;padding:48px 16px 24px}
+.cta h2{font-size:clamp(26px,6vw,38px);margin-bottom:14px;font-weight:700;color:var(--gold)}
+.cta p{color:var(--muted);max-width:460px;margin:0 auto 28px;line-height:1.75;font-size:14.5px}
+.cta-btns{display:flex;flex-direction:column;gap:12px;align-items:center;max-width:360px;margin:0 auto}
+.footer{border-top:1px solid rgba(255,255,255,0.08);padding:22px 16px;text-align:center;color:#64647c;font-size:11.5px;font-family:'JetBrains Mono',monospace;margin-top:48px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.info-box{background:var(--surface);border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.info-head{display:flex;align-items:center;gap:12px;padding:18px;border-bottom:1px solid var(--border)}
+.info-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#6fae8a,#274a3a);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:15px}
+.info-head b{font-size:18px;display:block}
+.info-head span{font-size:13px;color:var(--muted)}
+.info-row{display:flex;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.info-row:last-child{border-bottom:none}
+.info-row .k{color:var(--muted);font-size:14px}
+.info-row .v{font-weight:600;font-size:14.5px;text-align:right}
+.typewrite{white-space:pre-wrap;min-height:1.2em}
+.typewrite::after{content:'|';color:var(--green);animation:blink .8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.typewrite.done::after{content:''}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--surface);border:1px solid var(--border);padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:.4s;z-index:1000}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body class="appear-dark">
+<div id="toast">Long press — Menu opened</div>
+<div id="menuOverlay" onclick="if(event.target===this) closeMenu()">
+  <div class="menu-box" id="menuMain"><h3>MENU</h3><button onclick="openSub('lang')">🌍 Language <span>›</span></button><button onclick="openSub('theme')">🎨 Theme <span>›</span></button><button onclick="openSub('appear')">✨ Appearance <span>›</span></button><button onclick="closeMenu()" style="justify-content:center;background:transparent">Close ✕</button></div>
+  <div class="menu-box" id="menuLang" style="display:none"><button class="back-btn" onclick="backToMain()">← BACK</button><h3>LANGUAGE</h3><button onclick="setLang('en');closeMenu()">🇬🇧 English</button><button onclick="setLang('fr');closeMenu()">🇫🇷 French</button><button onclick="setLang('es');closeMenu()">🇪🇸 Spanish</button></div>
+  <div class="menu-box" id="menuTheme" style="display:none"><button class="back-btn" onclick="backToMain()">← BACK</button><h3>THEME</h3><button onclick="setTheme('green');closeMenu()">🟢 Green — Real Theme</button><button onclick="setTheme('pink');closeMenu()">🌸 Red & Pink</button><button onclick="setTheme('yellowpurple');closeMenu()">🟡 Yellow & Purple</button><button onclick="setTheme('orangeblack');closeMenu()">🟠 Orange & Black</button></div>
+  <div class="menu-box" id="menuAppear" style="display:none"><button class="back-btn" onclick="backToMain()">← BACK</button><h3>APPEARANCE</h3><button onclick="setAppearance('light');closeMenu()">☀️ Light</button><button onclick="setAppearance('dark');closeMenu()">🌑 Dark</button><button onclick="setAppearance('system');closeMenu()">💻 System (Default Green)</button></div>
+</div>
+
+<div id="pageWrap">
+<div id="starsMove"></div>
+<div class="lightning" id="lightning"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M30 0 L34 12 L31 12 L38 26 L34 26 L40 48 L36 48 L42 100" /><path d="M60 0 L57 10 L61 10 L55 22 L59 22 L52 38 L56 38 L50 100" opacity="0.7"/></svg></div>
+
+<div class="header">
+<div class="logo"><div class="logo-icon">SX</div><div class="logo-text">STORM X</div></div>
+<div class="header-right">
+<div class="time-pill mono">◷ <span id="time">--:--</span></div>
+<button class="burger" onclick="toggleMenu(event)"><span></span><span></span><span></span></button>
+</div>
+</div>
+
+<div class="wrap">
+<section class="hero" style="padding:0;border-top:none">
+<div class="hero-outline" id="heroOutline"><span>S</span><span>T</span><span>O</span><span>R</span><span>M</span><span>X</span></div>
+<h1 id="heroTitle" class="hero-anim hero-anim-2">STORM X</h1>
+<div class="hero-underline hero-anim hero-anim-3"></div>
+<p class="hero-anim hero-anim-4">WhatsApp bot developer • Full stack • Creator of DARK NOVA AI</p>
+<p class="hero-anim hero-anim-5">I create <b class="kw">WhatsApp bots</b>, <b class="kw">AI tools</b>, and <b class="kw">web platforms</b> — focused on solving real problems where people actually spend their time. I build every single day.</p>
+<div class="hero-focus hero-anim hero-anim-5">
+<div class="hero-focus-bar"></div>
+<div>
+<span class="hero-focus-label">Right now</span>
+<p class="hero-focus-text">Taking a short rest, dreaming up the next big update for STORM CYBER MD.</p>
+<div class="hero-focus-meta">
+<span class="hero-term-pill">◷ <span id="timeHero">--:--</span></span>
+<span class="hero-term-pill">✓ open to work</span>
+</div>
+</div>
+</div>
+<div class="pills hero-anim hero-anim-6"><div class="pill"><span class="dot"></span> <span>Available for sponsorship & collab</span></div><div class="pill">🇺🇬 Uganda</div><div class="pill">💬 Free collaboration</div></div>
+<div class="stat-strip">
+<div class="stat-cell"><div class="stat-num">15</div><div class="stat-lbl">AGE</div></div>
+<div class="stat-cell"><div class="stat-num">STORM X</div><div class="stat-lbl">NAME</div></div>
+<div class="stat-cell"><div class="stat-num">SEPTEMBER 2026</div><div class="stat-lbl">CODING TIME</div></div>
+<div class="stat-cell"><div class="stat-num">KASESE</div><div class="stat-lbl">BASED IN</div></div>
+</div>
+</section>
+
+<section><div class="right-now reveal"><div class="rn-header"><div class="rn-dot"></div><div class="rn-title">Right now</div></div><div class="rn-text">I'm focused on building <b class="kw">STORM CYBER MD</b> and <b class="kw">DARK NOVA AI</b>, learning <b>full-stack development</b>, and helping businesses automate <b class="kw">WhatsApp</b>. Based in Kasese, Uganda, building for the world.</div></div></section>
+
+<section class="reveal"><div class="section-label">Who I am</div><div class="section-title">My story</div><p class="section-desc">My real name is <b>Febras</b>, but I love being called <b class="kw">STORM X</b>. I am from Uganda 🇺🇬. I started coding on <b>September 28th, 2026</b>. I never studied coding and I have no degree. I taught myself. I don't have a computer or expensive devices. I just had a dream that if I try and try, I will succeed.</p><div class="grid2"><div class="card big-card"><div class="card-icon">⚡</div><div class="card-title">Self-taught journey</div><div class="project-desc">No computer, no degree, no formal training. Just a phone, a dream, and trying. I learned <b class="kw">JavaScript</b>, <b class="kw">Node.js</b>, and <b class="kw">Python</b> by building real things people use on <b class="kw">WhatsApp</b>.</div><div class="tags"><span class="tag">2026</span><span class="tag">Self-taught</span><span class="tag">Uganda</span></div></div></div></section>
+
+<section class="reveal"><div class="section-label">Where my work lives</div><div class="section-title">Most platforms where my work is</div><p class="section-desc">My work is all over <b class="kw">WhatsApp</b> — where most people are and spend most of their time. <b class="kw">STORM CYBER MD</b> was created to protect groups from <b>spam</b>, <b>unwanted links</b>, and <b>bugs</b>.</p><div class="grid2"><div class="card"><div class="card-icon">💬</div><div class="card-title">Why WhatsApp?</div><div class="project-desc">It's where my people are. Building tools where users live makes them actually useful.</div></div><div class="card"><div class="card-icon">🔗</div><div class="card-title">How to pair</div><div class="project-desc">Pair anytime via website or Telegram bot. One QR scan and <b class="kw">STORM CYBER MD</b> protects your group.</div></div></div></section>
+
+<section class="reveal"><div class="section-label">Worth my projects</div><div class="section-title">What I have built</div><div class="grid2">
+<div class="card"><div class="card-icon">🧠</div><div class="card-title">DARK NOVA AI</div><div class="card-sub">Intelligent • Sober • Friendly</div><div class="project-desc">An <b class="kw">AI assistant</b> that helps new developers grow and discover their better talents. Dark, smart, and powerful.</div><div class="tags"><span class="tag">AI</span><span class="tag">Learning</span><span class="tag">Helper</span></div></div>
+<div class="card"><div class="card-icon">🛡️</div><div class="card-title">STORM CYBER MD</div><div class="card-sub">Advanced Automation Bot</div><div class="project-desc">An advanced <b class="kw">automation bot</b> to control and keep <b class="kw">WhatsApp groups</b> safe. Protects from bugs, spam, and unwanted links.</div><div class="tags"><span class="tag">Baileys MD</span><span class="tag">200+ Commands</span><span class="tag">Anti-Bug</span></div></div>
+<div class="card"><div class="card-icon">📡</div><div class="card-title">SONNETAPI</div><div class="card-sub">Communications API</div><div class="project-desc">A new project for <b class="kw">communications</b>. Connect apps, bots and people — fast, simple and reliable messaging.</div><div class="tags"><span class="tag">API</span><span class="tag">Communications</span><span class="tag">New</span></div></div>
+<div class="card"><div class="card-icon">🚀</div><div class="card-title">WEB DEPLOYMENT</div><div class="card-sub">24/7 Website Hosting</div><div class="project-desc">Deploy small websites to run <b class="kw">24/7</b> without stopping. Pairing sites or any type of website apart from bots that need a lot of RAM.</div><div class="tags"><span class="tag">Hosting</span><span class="tag">24/7</span><span class="tag">Web</span></div><div class="offline-row"><span class="offline-dot"></span> Offline</div></div>
+</div><div class="card" style="margin-top:12px;text-align:center;padding:22px"><div class="card-title">🚧 More projects are coming — still pending or in construction</div><div class="project-desc" style="margin-bottom:0">I am building every day. New ideas are being tested and will be released soon.</div></div></section>
+
+<section class="reveal"><div class="section-label">Tools I build with</div><div class="section-title">Tech stack</div><p class="section-desc"><b class="kw">JavaScript</b> is home base for pretty much everything I ship. <b class="kw">Python</b> comes out for scripting and quick logic that doesn't need a full server around it.</p>
+<div class="stack-grid">
+<div class="stack-card"><span class="big-icon">🟨</span><div class="stack-name">JavaScript</div></div>
+<div class="stack-card"><span class="big-icon">🟩</span><div class="stack-name">Node.js</div></div>
+<div class="stack-card"><span class="big-icon">🐍</span><div class="stack-name">Python</div></div>
+<div class="stack-card"><span class="big-icon">🌐</span><div class="stack-name">HTML</div></div>
+<div class="stack-card"><span class="big-icon">▲</span><div class="stack-name">Vercel Apps</div></div>
+<div class="stack-card"><span class="big-icon">🟢</span><div class="stack-name">Render</div></div>
+<div class="stack-card"><span class="big-icon">🚂</span><div class="stack-name">Railway</div></div>
+<div class="stack-card"><span class="big-icon">🟣</span><div class="stack-name">Zone.id</div></div>
+<div class="stack-card"><span class="big-icon">☁️</span><div class="stack-name">Netlify</div></div>
+<div class="stack-card"><span class="big-icon">🐙</span><div class="stack-name">GitHub Pages</div></div>
+<div class="stack-card"><span class="big-icon">🛡️</span><div class="stack-name">Cloudflare</div></div>
+<div class="stack-card"><span class="big-icon">⚙️</span><div class="stack-name">And more</div></div>
+</div></section>
+
+<section class="reveal"><div class="section-label">About</div><div class="section-title">Info</div>
+<div class="info-box">
+<div class="info-head"><div class="info-avatar">SX</div><div><b>STORM X</b><span>Developer</span></div></div>
+<div class="info-row"><span class="k">Real name</span><span class="v">Febras</span></div>
+<div class="info-row"><span class="k">Born</span><span class="v">13 March 2011</span></div>
+<div class="info-row"><span class="k">Location</span><span class="v">Kasese, Uganda</span></div>
+<div class="info-row"><span class="k">Coding since</span><span class="v">Sept 28, 2026</span></div>
+<div class="info-row"><span class="k">Company</span><span class="v">DARK NOVA LABS</span></div>
+</div></section>
+
+<section class="reveal"><div class="section-label">Find me</div><div class="section-title">Links</div><div class="grid2"><div class="card link-card"><div class="card-icon">▶️</div><div class="card-title">YouTube</div><div class="card-sub typewrite" data-type="@STORMX-xyz — Watch my journey, my builds, my story."> </div><a href="https://www.youtube.com/@STORMX-xyz" target="_blank">Watch videos →</a></div><div class="card link-card"><div class="card-icon">💬</div><div class="card-title">WhatsApp 1</div><div class="card-sub typewrite" data-type="+256 742 842 515 — Message me, let's build something great together."> </div><a href="http://wa.me/256742842515" target="_blank">Message me →</a></div><div class="card link-card"><div class="card-icon">💬</div><div class="card-title">WhatsApp 2</div><div class="card-sub typewrite" data-type="+256 794 110 913 — Always open for collab, ideas & sponsorship."> </div><a href="http://wa.me/256794110913" target="_blank">Message me →</a></div><div class="card link-card"><div class="card-icon">✈️</div><div class="card-title">Telegram</div><div class="card-sub typewrite" data-type="@STORMXSYRIX — Chat fast, pair bots, join the movement."> </div><a href="https://t.me/STORMXSYRIX" target="_blank">Chat on Telegram →</a></div></div></section>
+
+<div class="cta reveal"><h2>Got a project in mind?</h2><p>I need <b>total full sponsorship from anyone who wishes.</b> I am available for sponsorship and open to full support from anyone who believes in my vision. Free to collaborate — as long as you know what coding is.</p><div class="cta-btns"><a class="btn btn-primary" href="http://wa.me/256742842515" target="_blank">💬 Message me on WhatsApp</a><a class="btn btn-secondary" href="https://t.me/STORMXSYRIX" target="_blank">✈️ Join me on Telegram</a></div></div>
+</div>
+<div class="footer"><span>◫ STORM X — Uganda 🇺🇬</span><span>© 2026 STORM X</span><span>BASED IN KASESE</span></div>
+</div>
+
+<script>
+function upd(){const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});const el=document.getElementById('time');if(el)el.textContent=t;const h=document.getElementById('timeHero');if(h)h.textContent=t}
+upd();setInterval(upd,60000);
+function triggerLightning(){const l=document.getElementById('lightning');l.classList.remove('active');void l.offsetWidth;l.classList.add('active');setTimeout(()=>l.classList.remove('active'),350)}
+setInterval(triggerLightning,3000);setTimeout(triggerLightning,1500);
+(function(){const wrap=document.getElementById('starsMove');for(let i=0;i<140;i++){const s=document.createElement('div');s.className='mstar';let size=1+Math.random()*1.5;s.style.width=size+'px';s.style.height=size+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.opacity=0.4+Math.random()*0.5;s.style.animationDuration=(4+Math.random()*4)+'s';s.style.animationDelay=(-Math.random()*4)+'s';wrap.appendChild(s)}})();
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}else{e.target.classList.remove('visible')}})},{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const typeObs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){startType(e.target);typeObs.unobserve(e.target)}})},{threshold:0.4});
+document.querySelectorAll('.typewrite').forEach(el=>typeObs.observe(el));
+function startType(el){const txt=el.getAttribute('data-type')||'';let i=0;el.textContent='';const iv=setInterval(()=>{el.textContent+=txt[i];i++;if(i>=txt.length){clearInterval(iv);el.classList.add('done')}},28)}
+function toggleMenu(e){if(e)e.stopPropagation();const o=document.getElementById('menuOverlay');const open=o.classList.toggle('open');document.body.classList.toggle('menu-open',open);if(open)backToMain()}
+function closeMenu(){document.getElementById('menuOverlay').classList.remove('open');document.body.classList.remove('menu-open')}
+function openSub(which){['menuMain','menuLang','menuTheme','menuAppear'].forEach(id=>document.getElementById(id).style.display='none');document.getElementById(which==='lang'?'menuLang':which==='theme'?'menuTheme':'menuAppear').style.display='block'}
+function backToMain(){['menuLang','menuTheme','menuAppear'].forEach(id=>document.getElementById(id).style.display='none');document.getElementById('menuMain').style.display='block'}
+function setLang(l){document.querySelectorAll('[data-en]').forEach(el=>{const v=el.getAttribute('data-'+l);if(v){el.textContent=v}})}
+function setTheme(t){document.body.classList.remove('theme-pink','theme-yellowpurple','theme-orangeblack','appear-light');document.body.classList.add('appear-dark');if(t==='pink')document.body.classList.add('theme-pink');if(t==='yellowpurple')document.body.classList.add('theme-yellowpurple');if(t==='orangeblack')document.body.classList.add('theme-orangeblack');if(t==='green'){document.body.classList.remove('theme-pink','theme-yellowpurple','theme-orangeblack')}}
+function setAppearance(a){document.body.classList.remove('appear-light','appear-dark','theme-pink','theme-yellowpurple','theme-orangeblack');if(a==='light')document.body.classList.add('appear-light');if(a==='dark')document.body.classList.add('appear-dark');if(a==='system')document.body.classList.add('appear-dark')}
+document.addEventListener('click',e=>{if(!e.target.closest('.menu-box')&&!e.target.closest('.burger'))closeMenu()});
+let pressTimer=null;
+function bindLongPress(el){if(!el)return;el.addEventListener('touchstart',()=>{pressTimer=setTimeout(()=>{if(navigator.vibrate)navigator.vibrate(60);showToast();toggleMenu();},600)},{passive:true});el.addEventListener('touchend',()=>clearTimeout(pressTimer));el.addEventListener('touchmove',()=>clearTimeout(pressTimer));el.addEventListener('mousedown',()=>{pressTimer=setTimeout(()=>{showToast();toggleMenu();},600)});el.addEventListener('mouseup',()=>clearTimeout(pressTimer));el.addEventListener('mouseleave',()=>clearTimeout(pressTimer));}
+bindLongPress(document.getElementById('heroTitle'));bindLongPress(document.getElementById('heroOutline'));
+function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+</script>
+</body>
+</html>
